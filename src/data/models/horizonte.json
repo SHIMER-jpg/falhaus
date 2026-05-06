@@ -1,0 +1,20 @@
+{
+  "area": "Consultar",
+  "price": "Consultar",
+  "description": "Modelo pensado para vivir con vista. Sus aberturas amplias y proporciones generosas integran el paisaje al espacio interior.",
+  "dimensions": "Consultar planta",
+  "specs": [
+    { "label": "Construcción", "value": "Modular de altas prestaciones" },
+    { "label": "Eficiencia", "value": "Doble aislación térmica y acústica" },
+    { "label": "Garantía", "value": "Garantía de fábrica" }
+  ],
+  "materials": [
+    "Piso vinílico SPC de alto tránsito",
+    "Aberturas de aluminio con DVH",
+    "Revestimiento exterior de chapa prepintada",
+    "Aislación térmica en muros, piso y techo",
+    "Instalación eléctrica certificada",
+    "Iluminación LED",
+    "Pintura interior látex"
+  ]
+}

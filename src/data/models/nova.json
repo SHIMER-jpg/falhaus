@@ -1,0 +1,12 @@
+{
+  "area": "Próximamente",
+  "price": "Consultar",
+  "description": "Próximamente disponible. Solicitá más información para conocer este modelo.",
+  "dimensions": "Próximamente",
+  "specs": [
+    { "label": "Construcción", "value": "Modular de altas prestaciones" },
+    { "label": "Eficiencia", "value": "Doble aislación térmica y acústica" },
+    { "label": "Garantía", "value": "Garantía de fábrica" }
+  ],
+  "materials": []
+}

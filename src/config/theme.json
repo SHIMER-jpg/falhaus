@@ -1,0 +1,27 @@
+{
+  "fonts": {
+    "display": "instrument-serif",
+    "sans": "work-sans"
+  },
+  "display": {
+    "weight": 500,
+    "tracking": "-0.040em"
+  },
+  "body": {
+    "weight": 400
+  },
+  "colors": {
+    "bone": "#faf7f2",
+    "boneSoft": "#f4efe6",
+    "sand": "#e8e1d5",
+    "clay": "#c9b89a",
+    "line": "#e3dccf",
+    "ink": "#1a1a1a",
+    "inkMuted": "#5c5c5a",
+    "inkSubtle": "#8a8a85",
+    "forest": "#2a3d2e",
+    "forestHover": "#1f2e22",
+    "terracotta": "#b95c3c"
+  },
+  "radius": "pill"
+}

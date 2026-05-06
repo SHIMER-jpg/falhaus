@@ -1,0 +1,95 @@
+import Image from "next/image";
+import Link from "next/link";
+import { MODELS, getModelImages, type Model } from "@/lib/models";
+
+type ModelWithCover = Model & { cover: string | null };
+
+const SPANS = [
+  "sm:col-span-2 lg:col-span-2 lg:row-span-2",
+  "",
+  "",
+  "",
+  "",
+] as const;
+
+export async function Modelos() {
+  const models: ModelWithCover[] = await Promise.all(
+    MODELS.map(async (m) => ({
+      ...m,
+      cover: (await getModelImages(m.slug))[0] ?? null,
+    })),
+  );
+
+  return (
+    <section id="modelos" className="border-t border-line bg-bone">
+      <div className="container-page py-14 sm:py-20">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-8 sm:mb-12">
+          <div>
+            <p className="eyebrow mb-3">Modelos</p>
+            <h2 className="display-2 max-w-2xl">Conocé nuestros módulos.</h2>
+          </div>
+          <p className="body-sm text-ink-muted max-w-sm lg:text-right">
+            Cada modelo está pensado para un uso distinto. Elegí el que mejor se
+            adapta a tu proyecto.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:auto-rows-[18rem]">
+          {models.map((m, i) => (
+            <ModeloCard key={m.slug} model={m} span={SPANS[i] ?? ""} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ModeloCard({ model, span }: { model: ModelWithCover; span: string }) {
+  const hasImage = Boolean(model.cover);
+  return (
+    <Link
+      href={`/modelos/${model.slug}`}
+      aria-label={`Ver modelo ${model.name}`}
+      className={`group relative isolate overflow-hidden bg-sand aspect-[4/3] lg:aspect-auto lg:h-full ${span}`}
+    >
+      {hasImage ? (
+        <Image
+          src={model.cover as string}
+          alt={`Modelo ${model.name}`}
+          fill
+          sizes="(min-width: 1024px) 50vw, (min-width: 640px) 100vw, 100vw"
+          className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+      ) : (
+        <div className="absolute inset-0 grid place-items-center bg-bone-soft">
+          <p className="eyebrow text-ink-subtle">Próximamente</p>
+        </div>
+      )}
+
+      <div
+        className={`absolute inset-0 pointer-events-none ${
+          hasImage
+            ? "bg-gradient-to-t from-ink/80 via-ink/15 to-transparent"
+            : ""
+        }`}
+      />
+
+      <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+        <h3
+          className={`display-3 ${
+            hasImage ? "text-bone" : "text-ink"
+          }`}
+        >
+          {model.name}
+        </h3>
+        <p
+          className={`body-sm mt-1 ${
+            hasImage ? "text-bone/80" : "text-ink-muted"
+          }`}
+        >
+          {model.tagline}
+        </p>
+      </div>
+    </Link>
+  );
+}

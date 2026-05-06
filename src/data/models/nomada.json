@@ -1,0 +1,23 @@
+{
+  "area": "20 m²",
+  "price": "Consultar",
+  "description": "Vivienda modular compacta, ideal como cabaña de fin de semana, oficina en el jardín o unidad de huéspedes. Llega 100% terminada de fábrica y se instala en un día.",
+  "dimensions": "20 m² (1 ambiente + baño)",
+  "specs": [
+    { "label": "Construcción", "value": "Modular de altas prestaciones" },
+    { "label": "Eficiencia", "value": "Doble aislación térmica y acústica" },
+    { "label": "Garantía", "value": "Garantía de fábrica" }
+  ],
+  "materials": [
+    "Piso vinílico SPC de alto tránsito",
+    "Aberturas de aluminio con DVH",
+    "Revestimiento exterior de chapa prepintada",
+    "Aislación térmica en muros, piso y techo",
+    "Instalación eléctrica certificada",
+    "Termotanque eléctrico",
+    "Iluminación LED",
+    "Baño completo equipado",
+    "Pintura interior látex",
+    "Tablero eléctrico con disyuntor"
+  ]
+}
