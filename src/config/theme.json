@@ -1,14 +1,14 @@
 {
   "fonts": {
-    "display": "instrument-serif",
+    "display": "space-grotesk",
     "sans": "work-sans"
   },
   "display": {
-    "weight": 500,
-    "tracking": "-0.040em"
+    "weight": 600,
+    "tracking": "-0.050em"
   },
   "body": {
-    "weight": 400
+    "weight": 500
   },
   "colors": {
     "bone": "#faf7f2",

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Wordmark } from "./Wordmark";
 
 const NAV = [
   { href: "/",          label: "Inicio" },
@@ -27,9 +28,7 @@ export function Footer() {
                 height={44}
                 className="brightness-0"
               />
-              <span className="font-display text-xl tracking-tight text-ink">
-                Falhaus
-              </span>
+              <Wordmark height={24} />
             </div>
             <p className="display-3 max-w-xl">
               Soluciones modulares con identidad. Espacios listos para vivir,

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight } from "./ArrowRight";
+import { Wordmark } from "./Wordmark";
 
 const NAV_LINKS = [
   { href: "#modelos",  label: "Modelos" },
@@ -44,14 +45,7 @@ export function Navbar() {
             priority
             className={solid ? "brightness-0" : "brightness-0 invert"}
           />
-          <span
-            className={[
-              "font-display text-lg tracking-tight transition-colors",
-              solid ? "text-ink" : "text-bone",
-            ].join(" ")}
-          >
-            Falhaus
-          </span>
+          <Wordmark height={20} invert={!solid} priority className="transition-[filter] duration-300" />
         </Link>
 
         {/* Desktop nav */}
