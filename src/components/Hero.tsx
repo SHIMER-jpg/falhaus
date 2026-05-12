@@ -49,7 +49,7 @@ export function Hero() {
             claro, entrega rápida y acompañamiento técnico.
           </p>
           <div className="on-dark mt-10 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-            <a href="#contacto" className="btn-primary">
+            <a href="/quote" className="btn-primary">
               Cotizar
               <ArrowRight />
             </a>
