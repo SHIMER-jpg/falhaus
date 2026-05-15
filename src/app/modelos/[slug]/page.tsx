@@ -38,16 +38,16 @@ export default async function ModeloPage(props: PageProps<"/modelos/[slug]">) {
         <section className="container-page pt-12 sm:pt-16">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-end">
             <div className="lg:col-span-1">
-              <p className="eyebrow mb-4">Modelo</p>
+              <p className="eyebrow mb-4">{detail.category ?? "Modelo"}</p>
               <h1 className="display-1">{detail.name}</h1>
             </div>
             <div className="lg:text-right">
               <p className="eyebrow mb-2">Superficie</p>
-              <p className="display-3">{detail.area}</p>
+              <p className="heading break-words">{detail.area}</p>
             </div>
             <div className="lg:text-right">
               <p className="eyebrow mb-2">Precio</p>
-              <p className="display-3">{detail.price}</p>
+              <p className="heading break-words text-balance">{detail.price}</p>
             </div>
           </div>
         </section>
@@ -56,10 +56,34 @@ export default async function ModeloPage(props: PageProps<"/modelos/[slug]">) {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
             <div>
               <p className="eyebrow mb-5">Descripción</p>
-              <p className="body text-ink leading-relaxed max-w-prose">
+              <p className="body text-ink leading-relaxed max-w-prose whitespace-pre-line">
                 {detail.description}
               </p>
-              <p className="body-sm mt-6">Dimensiones: {detail.dimensions}</p>
+              {detail.dimensions && (
+                <p className="body-sm mt-6">Dimensiones: {detail.dimensions}</p>
+              )}
+              {detail.installation && (
+                <div className="mt-8">
+                  <p className="eyebrow mb-2">Instalación aproximada</p>
+                  <p className="body-sm">{detail.installation}</p>
+                </div>
+              )}
+              {detail.uses && detail.uses.length > 0 && (
+                <div className="mt-8">
+                  <p className="eyebrow mb-2">Usos ideales</p>
+                  <ul className="body-sm list-disc pl-5 space-y-1">
+                    {detail.uses.map((u) => (
+                      <li key={u}>{u}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {detail.customization && (
+                <div className="mt-8">
+                  <p className="eyebrow mb-2">Personalización</p>
+                  <p className="body-sm">{detail.customization}</p>
+                </div>
+              )}
             </div>
             <div>
               <p className="eyebrow mb-5">Detalles técnicos</p>

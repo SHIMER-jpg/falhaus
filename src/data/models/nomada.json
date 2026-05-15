@@ -1,23 +1,41 @@
 {
-  "area": "20 m²",
-  "price": "Consultar",
-  "description": "Vivienda modular compacta, ideal como cabaña de fin de semana, oficina en el jardín o unidad de huéspedes. Llega 100% terminada de fábrica y se instala en un día.",
-  "dimensions": "20 m² (1 ambiente + baño)",
+  "category": "Casa modular expandible",
+  "area": "36 m² / 72 m²",
+  "price": "A cotizar según versión y configuración",
+  "description": "Falhaus Nómada es una casa modular plegable y expandible, disponible en versiones de 36 m² y 72 m². Se transporta de forma compacta y se despliega en destino para alcanzar su superficie completa en muy poco tiempo.\n\nEstá pensada para quienes necesitan una solución habitable rápida, funcional y adaptable: vivienda permanente, casa de fin de semana, emprendimiento turístico, espacio gastronómico, oficina o proyecto habitacional de escala.\n\nSu sistema permite distintas configuraciones interiores, buen comportamiento térmico y acústico, y opciones de personalización según el uso, el entorno y la necesidad de cada proyecto.\n\nSe transporta cerrada, se despliega en destino y puede quedar operativa en pocas horas, según las condiciones del terreno, el acceso y la configuración elegida.",
+  "dimensions": "36 m²: 5,90 × 6,26 × 2,48 m abierta · 72 m²: 11,80 × 6,16 × 2,48 m abierta",
+  "installation": "6 horas, según condiciones del sitio, acceso y configuración elegida.",
+  "uses": [
+    "Vivienda permanente",
+    "Casa de vacaciones",
+    "Emprendimiento turístico",
+    "Gastronomía",
+    "Escuela rural",
+    "Oficina o proyecto modular"
+  ],
+  "customization": "Color exterior, piso interior, distribución de ambientes, ventanas, techo a dos aguas, galería exterior y nivel de aislación según proyecto.",
   "specs": [
-    { "label": "Construcción", "value": "Modular de altas prestaciones" },
-    { "label": "Eficiencia", "value": "Doble aislación térmica y acústica" },
-    { "label": "Garantía", "value": "Garantía de fábrica" }
+    { "label": "Construcción", "value": "Casa modular plegable y expandible, con chasis estructural de acero." },
+    { "label": "Versiones disponibles", "value": "36 m² y 72 m²." },
+    { "label": "Dimensiones", "value": "36 m²: 5,90 × 6,26 × 2,48 m abierta. 72 m²: 11,80 × 6,16 × 2,48 m abierta." },
+    { "label": "Aislación", "value": "Panel sándwich de lana de roca o PU, con excelente comportamiento térmico y acústico." },
+    { "label": "Techo", "value": "Estructura de acero con chapas en ambas caras, espuma de PU de 70 mm, tubería y cableado eléctrico integrados." },
+    { "label": "Piso", "value": "Chasis estructural de acero, piso de fibrocemento y terminación en PVC o SPC." },
+    { "label": "Aberturas", "value": "Ventanas de PVC ó aluminio con vidrio doble." },
+    { "label": "Puerta", "value": "Puerta ignífuga." },
+    { "label": "Instalación aproximada", "value": "6 horas, según condiciones del sitio, acceso y configuración elegida." },
+    { "label": "Personalización", "value": "Distribución interior, color exterior, pisos, ventanas, techo a dos aguas, galería exterior y nivel de aislación según proyecto." }
   ],
   "materials": [
-    "Piso vinílico SPC de alto tránsito",
-    "Aberturas de aluminio con DVH",
-    "Revestimiento exterior de chapa prepintada",
-    "Aislación térmica en muros, piso y techo",
-    "Instalación eléctrica certificada",
-    "Termotanque eléctrico",
-    "Iluminación LED",
-    "Baño completo equipado",
-    "Pintura interior látex",
-    "Tablero eléctrico con disyuntor"
+    "Piso de fibrocemento con terminación PVC o SPC.",
+    "Ventanas con vidrio doble, según configuración.",
+    "Revestimiento exterior metálico apto intemperie.",
+    "Paneles sándwich con lana de roca o PU.",
+    "Aislación térmica y acústica en muros y techo.",
+    "Instalación eléctrica integrada con caja de distribución.",
+    "Iluminación LED interior.",
+    "Baño completo integrado con termotanque eléctrico.",
+    "Terminaciones interiores configurables.",
+    "Personalización de pisos, ventanas, techo a dos aguas y galería exterior."
   ]
 }

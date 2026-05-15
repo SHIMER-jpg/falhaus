@@ -1,20 +1,37 @@
 {
-  "area": "Consultar",
-  "price": "Consultar",
-  "description": "Modelo pensado para vivir con vista. Sus aberturas amplias y proporciones generosas integran el paisaje al espacio interior.",
-  "dimensions": "Consultar planta",
+  "category": "Casa modular contemporánea tipo hotel de vidrio",
+  "area": "13 m² / 26 m²",
+  "price": "A cotizar según versión y configuración",
+  "description": "Falhaus Horizonte es una casa modular contemporánea tipo hotel de vidrio, disponible en versiones de 13 m² y 26 m². Está pensada para quienes buscan un espacio funcional, confortable y de alto impacto visual, adaptable a distintos entornos y usos.\n\nPuede configurarse como vivienda, oficina portátil, cabaña móvil, suite turística, showroom o módulo de recepción. Sus superficies vidriadas permiten integrar el paisaje al interior, generando una experiencia luminosa, moderna y conectada con el entorno.\n\nCon estructura de acero galvanizado, cerramientos de aleación de aluminio, aislación PU, pared interior WPC, piso SPC, baño integrado e iluminación LED, Horizonte combina estética, funcionalidad y practicidad en un solo espacio.",
+  "dimensions": "13 m²: aprox. 5,80 × 2,20 × 2,45 m · 26 m²: aprox. 11,80 × 2,20 × 2,45 m",
+  "installation": "1 hora, según acceso, sitio y condiciones de montaje.",
+  "uses": [
+    "Vivienda",
+    "Oficina portátil",
+    "Cabaña móvil",
+    "Suite turística",
+    "Showroom",
+    "Módulo de recepción"
+  ],
+  "customization": "Acabados exteriores e interiores, equipamiento, uso interior y configuración según proyecto.",
   "specs": [
-    { "label": "Construcción", "value": "Modular de altas prestaciones" },
-    { "label": "Eficiencia", "value": "Doble aislación térmica y acústica" },
-    { "label": "Garantía", "value": "Garantía de fábrica" }
+    { "label": "Construcción", "value": "Casa modular contemporánea tipo hotel de vidrio, con estructura de acero galvanizado." },
+    { "label": "Versiones disponibles", "value": "13 m² y 26 m²." },
+    { "label": "Cerramientos", "value": "Aleación de aluminio con superficie exterior de recubrimiento personalizable." },
+    { "label": "Vidrios", "value": "Doble vidrio, según configuración." },
+    { "label": "Aislación", "value": "Aislación PU." },
+    { "label": "Interior", "value": "Pared interior WPC y piso SPC." },
+    { "label": "Equipamiento", "value": "Baño integrado con instalaciones sanitarias e iluminación LED." },
+    { "label": "Instalación aproximada", "value": "1 hora, según acceso, sitio y condiciones de montaje." },
+    { "label": "Personalización", "value": "Acabados exteriores e interiores, equipamiento, uso interior y configuración según proyecto." }
   ],
   "materials": [
-    "Piso vinílico SPC de alto tránsito",
-    "Aberturas de aluminio con DVH",
-    "Revestimiento exterior de chapa prepintada",
-    "Aislación térmica en muros, piso y techo",
-    "Instalación eléctrica certificada",
-    "Iluminación LED",
-    "Pintura interior látex"
+    "Estructura de acero galvanizado.",
+    "Cerramientos de aleación de aluminio.",
+    "Superficies vidriadas con doble vidrio.",
+    "Aislación PU para confort térmico.",
+    "Pared interior WPC y piso SPC.",
+    "Baño integrado con instalaciones sanitarias.",
+    "Sistema de iluminación LED."
   ]
 }

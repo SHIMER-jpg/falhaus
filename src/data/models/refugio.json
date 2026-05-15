@@ -1,12 +1,40 @@
 {
-  "area": "Próximamente",
-  "price": "Consultar",
-  "description": "Próximamente disponible. Solicitá más información para conocer este modelo.",
-  "dimensions": "Próximamente",
-  "specs": [
-    { "label": "Construcción", "value": "Modular de altas prestaciones" },
-    { "label": "Eficiencia", "value": "Doble aislación térmica y acústica" },
-    { "label": "Garantía", "value": "Garantía de fábrica" }
+  "category": "Módulo plegable compacto y resistente",
+  "area": "14,5 m²",
+  "price": "A cotizar según versión y configuración",
+  "description": "Falhaus Refugio es una unidad modular plegable, compacta y resistente, diseñada para sumar espacio de forma rápida, práctica y sin depender de una obra tradicional.\n\nSu sistema de plegado permite optimizar el transporte y facilitar la instalación en destino, convirtiéndolo en una solución ideal para oficinas operativas, habitaciones auxiliares, depósitos, talleres livianos, módulos de apoyo o unidades temporales.\n\nFabricado con estructura de acero galvanizado, vigas y columnas reforzadas, paneles aislados con lana de roca, techo con protección antihumedad y sistema eléctrico integrado de fábrica, Refugio ofrece una alternativa versátil para proyectos residenciales, corporativos, productivos, turísticos o institucionales.",
+  "dimensions": "Exteriores: 5800 × 2438 × 2560 mm · Interiores: 5630 × 2330 × 2250 mm",
+  "uses": [
+    "Oficina",
+    "Habitación auxiliar",
+    "Depósito",
+    "Taller liviano",
+    "Módulo operativo",
+    "Espacio de trabajo",
+    "Refugio temporal"
   ],
-  "materials": []
+  "specs": [
+    { "label": "Construcción", "value": "Unidad modular plegable con estructura de acero galvanizado." },
+    { "label": "Estructura", "value": "Vigas, columnas y piezas de esquina reforzadas." },
+    { "label": "Superficie", "value": "14,5 m² comerciales aprox." },
+    { "label": "Dimensiones exteriores", "value": "5800 × 2438 × 2560 mm." },
+    { "label": "Dimensiones interiores", "value": "5630 × 2330 × 2250 mm." },
+    { "label": "Paneles", "value": "Paneles compuestos con lana de roca de 5 cm." },
+    { "label": "Techo", "value": "Lana de vidrio, film PE antihumedad y cubierta metálica." },
+    { "label": "Piso", "value": "Placa cementicia/silicato de calcio con terminación plástica de fábrica." },
+    { "label": "Aberturas", "value": "Puerta de acceso y ventanas con marco de PVC/plástico reforzado y doble vidrio." },
+    { "label": "Sistema eléctrico", "value": "Tablero de distribución, protecciones, tomas, interruptor y luminarias integradas." },
+    { "label": "Drenaje", "value": "Bajadas pluviales de PVC de 50 mm." }
+  ],
+  "materials": [
+    "Estructura de acero galvanizado reforzado.",
+    "Paneles compuestos con lana de roca de 5 cm.",
+    "Techo con lana de vidrio y film PE antihumedad.",
+    "Cubierta metálica con sistema de drenaje.",
+    "Cielorraso metálico integrado.",
+    "Piso con placa cementicia y terminación plástica.",
+    "Puerta de acceso con manija tipo europea.",
+    "Ventanas de PVC/plástico reforzado con doble vidrio.",
+    "Sistema eléctrico integrado con tablero, protecciones, tomas e iluminación."
+  ]
 }

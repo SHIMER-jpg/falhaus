@@ -10,6 +10,10 @@ export type ModelData = {
   dimensions: string;
   specs: ModelSpec[];
   materials: string[];
+  category?: string;
+  installation?: string;
+  uses?: string[];
+  customization?: string;
 };
 
 export type Model = {
@@ -21,11 +25,11 @@ export type Model = {
 export type ModelDetail = Model & ModelData & { images: string[] };
 
 export const MODELS: Model[] = [
-  { slug: "nomada",    name: "Nómada",    tagline: "Habitable, transportable." },
-  { slug: "horizonte", name: "Horizonte", tagline: "Vida en sintonía con el paisaje." },
-  { slug: "nova",      name: "Nova",      tagline: "Diseño contemporáneo." },
-  { slug: "refugio",   name: "Refugio",   tagline: "Tu escape natural." },
-  { slug: "altavista", name: "Altavista", tagline: "Mirador modular en altura." },
+  { slug: "nomada",    name: "Nómada",    tagline: "Tu espacio listo para ir donde vos quieras." },
+  { slug: "horizonte", name: "Horizonte", tagline: "Luz, diseño y paisaje en una casa modular contemporánea lista para habitar, trabajar o emprender." },
+  { slug: "nova",      name: "Nova",      tagline: "Diseño, tecnología y confort premium en un espacio modular de alto impacto." },
+  { slug: "refugio",   name: "Refugio",   tagline: "Un espacio compacto, resistente y listo para sumar donde lo necesites." },
+  { slug: "altavista", name: "Altavista", tagline: "Más superficie, más posibilidades y una nueva forma de habitar en altura." },
 ];
 
 export function getModel(slug: string): Model | undefined {

@@ -1,12 +1,45 @@
 {
-  "area": "Próximamente",
-  "price": "Consultar",
-  "description": "Próximamente disponible. Solicitá más información para conocer este modelo.",
-  "dimensions": "Próximamente",
-  "specs": [
-    { "label": "Construcción", "value": "Modular de altas prestaciones" },
-    { "label": "Eficiencia", "value": "Doble aislación térmica y acústica" },
-    { "label": "Garantía", "value": "Garantía de fábrica" }
+  "category": "Casa modular expandible de dos niveles",
+  "area": "72 m² totales (36 m² por planta)",
+  "price": "A cotizar según versión y configuración",
+  "description": "Falhaus Altavista es una vivienda modular contemporánea de dos niveles, pensada para proyectos que necesitan mayor superficie, diseño moderno y rapidez de instalación.\n\nSu sistema plegable y expandible permite desarrollar una superficie aproximada de 72 m² totales, distribuidos en 36 m² por planta, con una estructura eficiente, transportable y adaptable a distintos entornos.\n\nAltavista puede configurarse como una única casa de 72 m², con escalera interior, o como dos unidades independientes de 36 m², mediante escalera exterior. Esta flexibilidad la convierte en una solución ideal para viviendas familiares, desarrollos turísticos, alojamientos, oficinas, estudios o proyectos modulares que buscan aprovechar mejor el terreno disponible.\n\nConstruida con estructura de acero galvanizado, paneles metálicos premium, aislación térmica y acústica, grandes ventanales de vidrio templado y terminaciones contemporáneas, Falhaus Altavista combina confort, funcionalidad y presencia arquitectónica en una propuesta modular de alto impacto.",
+  "dimensions": "Estructura base por nivel: 5,90 × 6,46 × 2,48 m",
+  "installation": "6 horas, según condiciones del sitio.",
+  "uses": [
+    "Vivienda familiar",
+    "Turismo",
+    "Alojamiento",
+    "Oficina",
+    "Estudio",
+    "Unidad de renta",
+    "Desarrollo modular"
   ],
-  "materials": []
+  "customization": "Distribución interior, terminaciones, pisos, ventanas, configuración de escalera, galería/balcón exterior y nivel de aislación según proyecto.",
+  "specs": [
+    { "label": "Construcción", "value": "Casa modular plegable y expandible de dos niveles, con estructura de acero galvanizado." },
+    { "label": "Sistema", "value": "Doble ala expandible por nivel." },
+    { "label": "Superficie", "value": "72 m² totales aprox. / 36 m² por planta." },
+    { "label": "Dimensiones", "value": "Estructura base por nivel de 5,90 × 6,46 × 2,48 m." },
+    { "label": "Aislación", "value": "Térmica y acústica reforzada." },
+    { "label": "Aberturas", "value": "Grandes ventanales de vidrio templado." },
+    { "label": "Distribución", "value": "Hasta 2 habitaciones, baño completo, cocina tipo L y espacios configurables." },
+    { "label": "Escalera", "value": "Interior o exterior, según configuración." },
+    { "label": "Configuración", "value": "Una casa de 72 m² con escalera interior o dos unidades de 36 m² con escalera exterior." },
+    { "label": "Instalación aproximada", "value": "6 horas, según condiciones del sitio." },
+    { "label": "Personalización", "value": "Distribución interior, terminaciones, pisos, ventanas, configuración de escalera, galería/balcón exterior y nivel de aislación según proyecto." }
+  ],
+  "materials": [
+    "Estructura de acero galvanizado.",
+    "Sistema plegable y expandible de doble ala.",
+    "Paneles metálicos premium.",
+    "Aislación térmica y acústica reforzada.",
+    "Grandes ventanales de vidrio templado.",
+    "Piso SPC vinílico de alta resistencia.",
+    "Lámina de grafeno como revestimiento decorativo central.",
+    "Panel exterior metálico tallado.",
+    "Herrajes de acero inoxidable.",
+    "Baño completo con terminaciones interiores.",
+    "Cocina tipo L con diseño configurable.",
+    "Escalera interior o exterior, según configuración del proyecto."
+  ]
 }

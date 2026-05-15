@@ -1,12 +1,44 @@
 {
-  "area": "Próximamente",
-  "price": "Consultar",
-  "description": "Próximamente disponible. Solicitá más información para conocer este modelo.",
-  "dimensions": "Próximamente",
-  "specs": [
-    { "label": "Construcción", "value": "Modular de altas prestaciones" },
-    { "label": "Eficiencia", "value": "Doble aislación térmica y acústica" },
-    { "label": "Garantía", "value": "Garantía de fábrica" }
+  "category": "Casa modular premium de diseño contemporáneo",
+  "area": "28 m² / 38 m²",
+  "price": "A cotizar según versión y configuración",
+  "description": "Falhaus Nova es una casa modular premium de diseño contemporáneo, disponible en versiones de 28 m² y 38 m². Está pensada para proyectos que buscan una solución habitacional moderna, confortable y de alto impacto visual.\n\nPuede configurarse como hotel móvil, oficina ejecutiva, cápsula habitacional moderna, unidad turística premium o espacio corporativo diferencial. Su diseño combina estructura de alta resistencia, grandes ventanales, terminaciones superiores y equipamiento integrado para brindar una experiencia funcional, luminosa y sofisticada.\n\nCon estructura de acero galvanizado en caliente, revestimiento de aleación de aluminio aeronáutico, aislación PU, doble vidrio Low-E, cocina integrada, baño completo y opciones de domótica, Nova representa una de las propuestas más avanzadas de la línea Falhaus.",
+  "dimensions": "28 m²: 8,50 × 3,30 × 3,20 m · 38 m²: 11,50 × 3,30 × 3,20 m",
+  "installation": "1 hora, según acceso, sitio y condiciones de montaje.",
+  "uses": [
+    "Hotel móvil",
+    "Oficina ejecutiva",
+    "Cápsula habitacional moderna",
+    "Unidad turística premium",
+    "Espacio corporativo",
+    "Proyecto habitacional moderno"
   ],
-  "materials": []
+  "customization": "Upgrade de baño, cocina, domótica, climatización, cortinas eléctricas, proyector, TV, minibar, piso radiante y mobiliario.",
+  "specs": [
+    { "label": "Construcción", "value": "Casa modular contemporánea con estructura de acero galvanizado en caliente." },
+    { "label": "Versiones disponibles", "value": "28 m² y 38 m²." },
+    { "label": "Revestimiento exterior", "value": "Aleación de aluminio de aviación con recubrimiento de fluorocarbono de alta temperatura." },
+    { "label": "Aislación", "value": "Material aislante PU." },
+    { "label": "Aberturas", "value": "Sistema de aleación de aluminio de alta gama, serie 70." },
+    { "label": "Vidrios", "value": "Vidrio templado doble Low-E." },
+    { "label": "Interior", "value": "Paneles interiores de bambú o carbono." },
+    { "label": "Instalaciones", "value": "Sistema eléctrico completo y sistema integral de agua y drenaje." },
+    { "label": "Equipamiento", "value": "Baño completo, cocina con bacha, anafe eléctrico y extractor, cama y equipamiento configurable." },
+    { "label": "Instalación aproximada", "value": "1 hora, según acceso, sitio y condiciones de montaje." },
+    { "label": "Personalización", "value": "Upgrade de baño, cocina, domótica, climatización, cortinas eléctricas, proyector, TV, minibar, piso radiante y mobiliario." }
+  ],
+  "materials": [
+    "Estructura de acero galvanizado en caliente.",
+    "Revestimiento exterior de aleación de aluminio aeronáutico.",
+    "Recubrimiento de fluorocarbono de alta temperatura.",
+    "Aislación PU para mayor confort térmico.",
+    "Aberturas de aluminio de alta gama, serie 70.",
+    "Vidrio templado doble Low-E.",
+    "Paneles interiores de bambú o carbono.",
+    "Terraza con piso de madera plástica.",
+    "Sistema eléctrico completo.",
+    "Sistema integral de agua y drenaje.",
+    "Baño completo integrado.",
+    "Cocina con bacha, anafe eléctrico y extractor."
+  ]
 }

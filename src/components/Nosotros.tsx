@@ -69,25 +69,33 @@ export function Nosotros() {
         <div className="space-y-10 sm:space-y-14">
           <div className="grid lg:grid-cols-[1fr_1fr] gap-6 lg:gap-20">
             <h2 className="display-2 max-w-md text-bone">
-              Tener tu lugar no debería ser tan difícil.
+              Falhaus: soluciones habitacionales modulares industrializadas.
             </h2>
             <p className="body-lg text-bone/75 max-w-xl">
-              Alquileres que duelen al bolsillo, obras que nunca terminan,
-              créditos que no aparecen. El sueño de un espacio propio parece
-              cada vez más lejano… hasta que aparece una nueva manera.
+              Falhaus es una empresa argentina dedicada al desarrollo de
+              soluciones habitacionales modulares industrializadas. Diseñamos,
+              proveemos e implementamos módulos habitables y funcionales,
+              fabricados bajo procesos controlados, con alto grado de
+              terminación y tiempos mucho menores que los de una obra
+              tradicional.
             </p>
           </div>
 
           <div className="grid lg:grid-cols-[1fr_1fr] gap-6 lg:gap-20">
             <h2 className="display-2 max-w-md text-bone">
-              La alternativa simple: módulos listos que se adaptan a vos.
+              Un sistema constructivo modular: orden, plazos y previsibilidad.
             </h2>
             <p className="body-lg text-bone/75 max-w-xl">
-              En Falhaus diseñamos y entregamos espacios modulares de rápida y
-              fácil instalación. Tu módulo puede ser vivienda, oficina o
-              emprendimiento turístico. Las opciones son{" "}
+              A diferencia de otros sistemas constructivos, gran parte del
+              proceso se realiza en fábrica, bajo estándares definidos. Esto
+              permite reducir tiempos, ordenar costos, minimizar imprevistos,
+              generar menos intervención en el terreno y acelerar la puesta en
+              funcionamiento del espacio. Nuestro sistema se basa en módulos
+              prefabricados de estructura metálica liviana, transportables,
+              adaptables y combinables entre sí. Viviendas, oficinas, turismo,
+              comercio o proyectos institucionales:{" "}
               <strong className="text-bone font-medium">
-                tan infinitas como tus sueños
+                en Falhaus creamos espacios reales para decisiones reales
               </strong>
               .
             </p>

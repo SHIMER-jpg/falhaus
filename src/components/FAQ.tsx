@@ -38,7 +38,8 @@ const GROUPS: FAQGroup[] = [
           <>
             <p>El valor total de tu espacio Falhaus se define principalmente por:</p>
             <ul className="faq-list">
-              <li>El modelo elegido (Nómada, Horizonte, Nova o Refugio).</li>
+              {/* TODO: agregar Mobilenio cuando llegue la copy */}
+              <li>El modelo elegido (Nómada, Horizonte, Nova, Refugio o Altavista).</li>
               <li>La superficie y cantidad de ambientes.</li>
               <li>El nivel de terminación o equipamiento (carpinterías, revestimientos, climatización, etc.).</li>
               <li>Los costos logísticos: distancia, accesos y tipo de montaje requerido.</li>
