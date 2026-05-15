@@ -4,15 +4,16 @@ import { Footer } from "@/components/Footer";
 import { ModeloGallery } from "@/components/ModeloGallery";
 import { ModeloMaterials } from "@/components/ModeloMaterials";
 import { Navbar } from "@/components/Navbar";
-import { MODELS, getAdjacentModels, getModelDetail } from "@/lib/models";
+import {
+  getAdjacentModels,
+  getModelDetailBySlug,
+} from "@/lib/models";
 
-export function generateStaticParams() {
-  return MODELS.map((m) => ({ slug: m.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata(props: PageProps<"/modelos/[slug]">) {
   const { slug } = await props.params;
-  const detail = await getModelDetail(slug);
+  const detail = await getModelDetailBySlug(slug);
   if (!detail) return {};
   return {
     title: `${detail.name} — Falhaus`,
@@ -22,10 +23,10 @@ export async function generateMetadata(props: PageProps<"/modelos/[slug]">) {
 
 export default async function ModeloPage(props: PageProps<"/modelos/[slug]">) {
   const { slug } = await props.params;
-  const detail = await getModelDetail(slug);
+  const detail = await getModelDetailBySlug(slug);
   if (!detail) notFound();
 
-  const { prev, next } = getAdjacentModels(slug);
+  const adjacent = await getAdjacentModels(slug);
 
   return (
     <>
@@ -38,7 +39,7 @@ export default async function ModeloPage(props: PageProps<"/modelos/[slug]">) {
         <section className="container-page pt-12 sm:pt-16">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-end">
             <div className="lg:col-span-1">
-              <p className="eyebrow mb-4">{detail.category ?? "Modelo"}</p>
+              <p className="eyebrow mb-4">{detail.category || "Modelo"}</p>
               <h1 className="display-1">{detail.name}</h1>
             </div>
             <div className="lg:text-right">
@@ -46,8 +47,13 @@ export default async function ModeloPage(props: PageProps<"/modelos/[slug]">) {
               <p className="heading break-words">{detail.area}</p>
             </div>
             <div className="lg:text-right">
-              <p className="eyebrow mb-2">Precio</p>
-              <p className="heading break-words text-balance">{detail.price}</p>
+              <p className="eyebrow mb-2">Cotización</p>
+              <Link
+                href="/#contacto"
+                className="btn-secondary inline-block"
+              >
+                Contactar
+              </Link>
             </div>
           </div>
         </section>
@@ -106,29 +112,31 @@ export default async function ModeloPage(props: PageProps<"/modelos/[slug]">) {
           <ModeloMaterials items={detail.materials} />
         </section>
 
-        <nav
-          aria-label="Otros modelos"
-          className="container-page py-12 sm:py-16 grid grid-cols-2 gap-4"
-        >
-          <Link
-            href={`/modelos/${prev.slug}`}
-            className="group flex flex-col gap-1"
+        {adjacent && (
+          <nav
+            aria-label="Otros modelos"
+            className="container-page py-12 sm:py-16 grid grid-cols-2 gap-4"
           >
-            <span className="eyebrow text-ink-subtle">← Anterior</span>
-            <span className="display-3 group-hover:text-terracotta transition-colors">
-              {prev.name}
-            </span>
-          </Link>
-          <Link
-            href={`/modelos/${next.slug}`}
-            className="group flex flex-col gap-1 text-right items-end"
-          >
-            <span className="eyebrow text-ink-subtle">Siguiente →</span>
-            <span className="display-3 group-hover:text-terracotta transition-colors">
-              {next.name}
-            </span>
-          </Link>
-        </nav>
+            <Link
+              href={`/modelos/${adjacent.prev.slug}`}
+              className="group flex flex-col gap-1"
+            >
+              <span className="eyebrow text-ink-subtle">← Anterior</span>
+              <span className="display-3 group-hover:text-terracotta transition-colors">
+                {adjacent.prev.name}
+              </span>
+            </Link>
+            <Link
+              href={`/modelos/${adjacent.next.slug}`}
+              className="group flex flex-col gap-1 text-right items-end"
+            >
+              <span className="eyebrow text-ink-subtle">Siguiente →</span>
+              <span className="display-3 group-hover:text-terracotta transition-colors">
+                {adjacent.next.name}
+              </span>
+            </Link>
+          </nav>
+        )}
       </main>
       <Footer />
     </>

@@ -1,8 +1,15 @@
+import "server-only";
 import Image from "next/image";
 import Link from "next/link";
-import { MODELS, getModelImages, type Model } from "@/lib/models";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { resolveImageUrl } from "@/lib/models";
 
-type ModelWithCover = Model & { cover: string | null };
+type Cover = {
+  slug: string;
+  name: string;
+  tagline: string;
+  cover: string | null;
+};
 
 const SPANS = [
   "sm:col-span-2 lg:col-span-2 lg:row-span-2",
@@ -12,13 +19,28 @@ const SPANS = [
   "",
 ] as const;
 
+async function loadCovers(): Promise<Cover[]> {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("models")
+    .select("slug, name, tagline, image_keys")
+    .eq("published", true)
+    .order("sort_order", { ascending: true })
+    .order("name", { ascending: true });
+  if (error || !data) return [];
+  return data.map((m) => {
+    const keys = (m.image_keys ?? []) as string[];
+    return {
+      slug: m.slug as string,
+      name: m.name as string,
+      tagline: m.tagline as string,
+      cover: keys[0] ? resolveImageUrl(keys[0]) : null,
+    };
+  });
+}
+
 export async function Modelos() {
-  const models: ModelWithCover[] = await Promise.all(
-    MODELS.map(async (m) => ({
-      ...m,
-      cover: (await getModelImages(m.slug))[0] ?? null,
-    })),
-  );
+  const models = await loadCovers();
 
   return (
     <section id="modelos" className="border-t border-line bg-bone">
@@ -44,7 +66,7 @@ export async function Modelos() {
   );
 }
 
-function ModeloCard({ model, span }: { model: ModelWithCover; span: string }) {
+function ModeloCard({ model, span }: { model: Cover; span: string }) {
   const hasImage = Boolean(model.cover);
   return (
     <Link
