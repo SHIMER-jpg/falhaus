@@ -4,13 +4,19 @@ import { Navbar } from "@/components/Navbar";
 import { requireAdmin } from "@/lib/auth/guard";
 import { adminListQuoteSessions } from "@/lib/quote-sessions/admin";
 import { formatUsd } from "@/lib/cotizador/calculate";
+import { getSiteOrigin } from "@/lib/site-url";
+import { ResellerLinkCard } from "@/components/ResellerLinkCard";
 
 export const metadata = { title: "Cotizaciones — Admin" };
 export const dynamic = "force-dynamic";
 
 export default async function CotizacionesAdminPage() {
   await requireAdmin();
-  const sessions = await adminListQuoteSessions();
+  const [sessions, origin] = await Promise.all([
+    adminListQuoteSessions(),
+    getSiteOrigin(),
+  ]);
+  const quoteUrl = origin ? `${origin}/quote` : "/quote";
 
   return (
     <>
@@ -29,6 +35,10 @@ export default async function CotizacionesAdminPage() {
               </p>
             </div>
             <Link href="/admin" className="btn-secondary">← Volver</Link>
+          </div>
+
+          <div className="mb-8">
+            <ResellerLinkCard quoteUrl={quoteUrl} />
           </div>
 
           <div

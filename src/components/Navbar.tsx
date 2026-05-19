@@ -83,10 +83,10 @@ export function Navbar({ variant = "auto" }: NavbarProps = {}) {
             </Link>
           ))}
           <Link
-            href="/quote"
+            href="/#contacto"
             className={`btn-primary !px-5 !py-2.5 ${onDark ? "on-dark" : ""}`}
           >
-            Cotizar
+            Contactar
             <ArrowRight />
           </Link>
         </nav>
@@ -143,11 +143,11 @@ export function Navbar({ variant = "auto" }: NavbarProps = {}) {
             </Link>
           ))}
           <Link
-            href="/quote"
+            href="/#contacto"
             onClick={() => setOpen(false)}
             className="btn-primary mt-2 self-start"
           >
-            Cotizar
+            Contactar
             <ArrowRight />
           </Link>
         </nav>

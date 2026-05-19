@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ContactoModelo } from "@/components/ContactoModelo";
 import { Footer } from "@/components/Footer";
 import { ModeloGallery } from "@/components/ModeloGallery";
 import { ModeloMaterials } from "@/components/ModeloMaterials";
@@ -49,7 +50,7 @@ export default async function ModeloPage(props: PageProps<"/modelos/[slug]">) {
             <div className="lg:text-right">
               <p className="eyebrow mb-2">Cotización</p>
               <Link
-                href="/#contacto"
+                href="#contacto-modelo"
                 className="btn-secondary inline-block"
               >
                 Contactar
@@ -111,6 +112,8 @@ export default async function ModeloPage(props: PageProps<"/modelos/[slug]">) {
         <section className="container-page pb-16 sm:pb-20">
           <ModeloMaterials items={detail.materials} />
         </section>
+
+        <ContactoModelo modelName={detail.name} />
 
         {adjacent && (
           <nav
