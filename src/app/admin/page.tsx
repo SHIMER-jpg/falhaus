@@ -80,6 +80,13 @@ export default async function AdminPage() {
                 description="Consultá las cotizaciones enviadas por clientes y su estado."
                 tilt={-3}
               />
+              <AdminCard
+                href="/admin/configuraciones"
+                eyebrow="Configuraciones"
+                title="Variables del cotizador"
+                description="Impuestos, fletes, gastos bancarios y ganancia por contenedor."
+                tilt={4}
+              />
             </div>
           </div>
         </div>
