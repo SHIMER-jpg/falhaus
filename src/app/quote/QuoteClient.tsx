@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { calculateQuote, formatUsd } from "@/lib/cotizador/calculate";
 import type {
   QuoteModelData,
@@ -8,22 +8,50 @@ import type {
 } from "@/lib/cotizador/data";
 import { loadModelDataAction } from "./actions";
 import { downloadQuotePdf } from "./pdf-client";
+import { upsertQuoteSessionAction } from "./session-actions";
 
 type QtyMap = Record<string, number>; // item_id → qty
 
-function priceMap(data: QuoteModelData, variantId: string): Map<string, number> {
-  const m = new Map<string, number>();
+/**
+ * Returns the price map for the requested variant. If that variant has no
+ * prices loaded (admin hasn't filled them in yet), falls back to the
+ * variant with the most prices and tags the result so the UI can disclose
+ * that prices are provisional.
+ */
+function effectivePrices(
+  data: QuoteModelData,
+  variantId: string,
+): { prices: Map<string, number>; fallbackFromName: string | null } {
+  const own = new Map<string, number>();
   for (const p of data.prices) {
-    if (p.variant_id === variantId) m.set(p.item_id, Number(p.fob_price_usd));
+    if (p.variant_id === variantId) own.set(p.item_id, Number(p.fob_price_usd));
   }
-  return m;
+  if (own.size > 0) return { prices: own, fallbackFromName: null };
+
+  // Pick the variant with the highest number of price rows as the source.
+  const counts = new Map<string, number>();
+  for (const p of data.prices) {
+    counts.set(p.variant_id, (counts.get(p.variant_id) ?? 0) + 1);
+  }
+  let bestId = "";
+  let bestCount = 0;
+  for (const [vid, c] of counts) {
+    if (c > bestCount) { bestCount = c; bestId = vid; }
+  }
+  if (!bestId) return { prices: own, fallbackFromName: null };
+
+  const fallback = new Map<string, number>();
+  for (const p of data.prices) {
+    if (p.variant_id === bestId) fallback.set(p.item_id, Number(p.fob_price_usd));
+  }
+  const fromName = data.variants.find((v) => v.id === bestId)?.name ?? null;
+  return { prices: fallback, fallbackFromName: fromName };
 }
 
 function initialQtyMap(data: QuoteModelData, variantId: string): QtyMap {
-  const prices = priceMap(data, variantId);
+  const { prices } = effectivePrices(data, variantId);
   const q: QtyMap = {};
   for (const item of data.items) {
-    // Only include items that are offered on this variant (have a price).
     if (!prices.has(item.id)) continue;
     q[item.id] = item.is_mandatory ? Math.max(item.default_qty, item.min_qty || 1) : item.default_qty;
   }
@@ -43,10 +71,18 @@ export function QuoteClient({
   const [qtys, setQtys] = useState<QtyMap>({});
   const [loading, startLoad] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const sessionIdRef = useRef<string | null>(null);
+  const upsertTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   function pickModel(id: string) {
     setSelectedModelId(id);
     setError(null);
+    // New session whenever the model changes.
+    sessionIdRef.current = null;
+    if (upsertTimerRef.current) {
+      clearTimeout(upsertTimerRef.current);
+      upsertTimerRef.current = null;
+    }
     if (!id) {
       setData(null);
       setSelectedVariantId("");
@@ -92,9 +128,14 @@ export function QuoteClient({
     [data, selectedVariantId],
   );
 
+  const effective = useMemo(() => {
+    if (!data || !selectedVariantId) return null;
+    return effectivePrices(data, selectedVariantId);
+  }, [data, selectedVariantId]);
+
   const calc = useMemo(() => {
-    if (!data || !selectedVariant) return null;
-    const prices = priceMap(data, selectedVariant.id);
+    if (!data || !selectedVariant || !effective) return null;
+    const { prices } = effective;
     const items = data.items
       .filter((it) => prices.has(it.id))
       .map((it) => ({
@@ -112,13 +153,55 @@ export function QuoteClient({
       items,
       config: data.config,
     });
-  }, [data, selectedVariant, qtys]);
+  }, [data, selectedVariant, qtys, effective]);
 
   const visibleItems = useMemo(() => {
-    if (!data || !selectedVariantId) return [];
-    const prices = priceMap(data, selectedVariantId);
-    return data.items.filter((it) => prices.has(it.id));
-  }, [data, selectedVariantId]);
+    if (!data || !effective) return [];
+    return data.items.filter((it) => effective.prices.has(it.id));
+  }, [data, effective]);
+
+  /**
+   * Persist progress to quote_sessions on every meaningful change so the
+   * admin can see open / abandoned cotizaciones. Debounced 600ms; flushed
+   * immediately when the PDF is generated (closed=true) via runUpsertNow.
+   */
+  async function runUpsertNow(opts: { closed: boolean }): Promise<string | null> {
+    if (!data || !selectedVariant || !calc) return null;
+    if (calc.lines.length === 0 && !opts.closed) return null;
+    const payload = {
+      id: sessionIdRef.current ?? undefined,
+      model_id: data.model.id,
+      model_slug: data.model.slug,
+      model_name: data.model.name,
+      variant_id: selectedVariant.id,
+      variant_name: selectedVariant.name,
+      selected_items: calc.lines.map((l) => ({ name: l.name, qty: l.qty })),
+      last_total_usd: calc.precio_venta_usd,
+      closed: opts.closed,
+    };
+    const res = await upsertQuoteSessionAction(payload);
+    if (res.ok) {
+      sessionIdRef.current = res.id;
+      return res.id;
+    }
+    return null;
+  }
+
+  useEffect(() => {
+    if (!data || !selectedVariant || !calc) return;
+    if (calc.lines.length === 0) return;
+    if (upsertTimerRef.current) clearTimeout(upsertTimerRef.current);
+    upsertTimerRef.current = setTimeout(() => {
+      void runUpsertNow({ closed: false });
+    }, 600);
+    return () => {
+      if (upsertTimerRef.current) {
+        clearTimeout(upsertTimerRef.current);
+        upsertTimerRef.current = null;
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, selectedVariant?.id, qtys, calc?.precio_venta_usd]);
 
   return (
     <div className="grid lg:grid-cols-[1fr_360px] gap-8">
@@ -185,6 +268,15 @@ export function QuoteClient({
             style={{ borderRadius: "var(--radius-md)" }}
           >
             <h2 className="heading mb-4">3 · Ítems</h2>
+            {effective?.fallbackFromName && visibleItems.length > 0 && (
+              <div
+                className="mb-4 text-xs text-ink-muted border border-line bg-bone-soft px-3 py-2"
+                style={{ borderRadius: "var(--radius-sm)" }}
+              >
+                Esta variante todavía no tiene precios cargados. Se muestran
+                de referencia los de <strong>{effective.fallbackFromName}</strong>.
+              </div>
+            )}
             {visibleItems.length === 0 ? (
               <p className="text-sm text-ink-muted">
                 Esta variante no tiene ítems disponibles. Hablá con tu contacto en Falhaus.
@@ -286,6 +378,7 @@ export function QuoteClient({
                 variantName={selectedVariant.name}
                 lines={calc.lines}
                 precioVenta={calc.precio_venta_usd}
+                onClose={() => runUpsertNow({ closed: true })}
               />
             </>
           )}
@@ -323,12 +416,14 @@ function PdfButton({
   variantName,
   lines,
   precioVenta,
+  onClose,
 }: {
   userEmail: string;
   modelName: string;
   variantName: string;
   lines: { item_id: string; name: string; qty: number }[];
   precioVenta: number;
+  onClose: () => Promise<string | null>;
 }) {
   const [downloading, setDownloading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -337,6 +432,9 @@ function PdfButton({
     setDownloading(true);
     setErr(null);
     try {
+      // Persist a "closed" snapshot before the download so the admin sees
+      // the final selection even if the download fails downstream.
+      await onClose();
       await downloadQuotePdf({
         userEmail,
         modelName,
