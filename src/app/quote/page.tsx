@@ -5,7 +5,8 @@ import { Navbar } from "@/components/Navbar";
 import { SignInForm } from "@/components/SignInForm";
 import { SignOutButton } from "@/components/SignOutButton";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { getRole } from "@/lib/auth/admins";
+import { listQuoteModels } from "@/lib/cotizador/data";
+import { QuoteClient } from "./QuoteClient";
 
 export const metadata = { title: "Cotizar — Falhaus" };
 export const dynamic = "force-dynamic";
@@ -33,29 +34,26 @@ export default async function QuotePage() {
     );
   }
 
-  const role = getRole(user);
+  const models = await listQuoteModels();
 
   return (
     <>
       <Navbar variant="solid" />
       <main className="flex-1 pt-16 sm:pt-20">
         <div className="container-page py-6 sm:py-8">
-          <div className="flex items-start justify-between gap-6 mb-12">
+          <div className="flex items-start justify-between gap-6 mb-8">
             <div>
               <p className="eyebrow">Cotizar</p>
-              <h1 className="display-2 mt-3">Tu espacio de cotizaciones</h1>
-              <p className="lede mt-3">
-                Sesión activa como {user.email} · rol <span className="text-ink">{role}</span>.
+              <h1 className="display-2 mt-3">Armá tu cotización</h1>
+              <p className="lede mt-3 text-ink-muted">
+                Elegí modelo, variante y los ítems que necesitás. El precio
+                final ya incluye impuestos y logística.
               </p>
             </div>
             <SignOutButton next="/" />
           </div>
 
-          <div className="border-t border-line pt-10">
-            <p className="body-sm">
-              Próximamente: armá tu cotización seleccionando modelo, materiales y plazos.
-            </p>
-          </div>
+          <QuoteClient models={models} userEmail={user.email ?? ""} />
         </div>
       </main>
       <Footer />
