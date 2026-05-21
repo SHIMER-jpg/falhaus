@@ -28,7 +28,10 @@ export default async function AdminPage() {
         title="Ingresar"
         lede="Acceso restringido al equipo de Falhaus."
         footer={
-          <Link href="/forgot-password" className="hover:text-ink transition-colors">
+          <Link
+            href="/forgot-password"
+            className="hover:text-ink transition-colors"
+          >
             ¿Olvidaste tu contraseña?
           </Link>
         }
@@ -50,8 +53,7 @@ export default async function AdminPage() {
           <div className="flex items-start justify-between gap-6 mb-12">
             <div>
               <p className="eyebrow">Admin</p>
-              <h1 className="display-2 mt-3">Hola, Santiago.</h1>
-              <p className="lede mt-3">Sesión activa como {user.email}.</p>
+              <h1 className="display-2 mt-3">Hola, {user.email}</h1>
             </div>
             <SignOutButton next="/admin" />
           </div>
