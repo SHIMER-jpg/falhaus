@@ -189,7 +189,7 @@ function PreviewPane() {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <button className="btn-primary">Ver modelos</button>
-          <button className="btn-secondary">Cotizar por WhatsApp</button>
+          <button className="btn-secondary">Contactar por WhatsApp</button>
           <button className="btn-ghost">Hablar con un asesor</button>
         </div>
       </div>

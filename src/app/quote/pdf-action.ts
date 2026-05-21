@@ -1,5 +1,7 @@
 "use server";
 
+import { promises as fs } from "node:fs";
+import path from "node:path";
 import { renderToBuffer } from "@react-pdf/renderer";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { QuotePdf, type QuotePdfInput } from "@/lib/cotizador/pdf-doc";
@@ -13,7 +15,49 @@ async function requireSignedIn() {
   return user;
 }
 
-export type QuotePdfClientInput = Omit<QuotePdfInput, "generated_at">;
+export type QuotePdfClientInput = Omit<
+  QuotePdfInput,
+  "generated_at" | "modelImageDataUrl" | "logoDataUrl" | "quoteNumber"
+> & {
+  // Plain URL or /public/ path. The action loads it into a data URL.
+  modelImageSrc?: string | null;
+};
+
+function mimeFromPath(p: string): string {
+  const ext = p.toLowerCase().split(".").pop() ?? "";
+  if (ext === "png") return "image/png";
+  if (ext === "jpg" || ext === "jpeg") return "image/jpeg";
+  if (ext === "webp") return "image/webp";
+  if (ext === "avif") return "image/avif";
+  if (ext === "svg") return "image/svg+xml";
+  return "application/octet-stream";
+}
+
+/**
+ * Resolves an image source (a `/public/...` path or an absolute URL) into a
+ * `data:` URL. Returns null on failure — the PDF gracefully skips the image
+ * if this returns null.
+ */
+async function loadImageAsDataUrl(src: string | null | undefined): Promise<string | null> {
+  if (!src) return null;
+  try {
+    if (src.startsWith("/")) {
+      const full = path.join(process.cwd(), "public", src.replace(/^\/+/, ""));
+      const bytes = await fs.readFile(full);
+      return `data:${mimeFromPath(src)};base64,${bytes.toString("base64")}`;
+    }
+    if (src.startsWith("http://") || src.startsWith("https://")) {
+      const res = await fetch(src, { cache: "no-store" });
+      if (!res.ok) return null;
+      const buf = Buffer.from(await res.arrayBuffer());
+      const ct = res.headers.get("content-type") || mimeFromPath(src.split("?")[0]);
+      return `data:${ct};base64,${buf.toString("base64")}`;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
 
 /**
  * Renders the cotización PDF server-side and returns it as a base64 string
@@ -33,10 +77,21 @@ export async function generateQuotePdfAction(
       return { ok: false, error: "Precio inválido." };
     }
 
+    const [modelImageDataUrl, logoDataUrl] = await Promise.all([
+      loadImageAsDataUrl(input.modelImageSrc ?? null),
+      loadImageAsDataUrl("/falhaus/logo-iso.png"),
+    ]);
+
     const buf = await renderToBuffer(
       QuotePdf({
-        ...input,
+        userEmail: input.userEmail,
+        modelName: input.modelName,
+        variantName: input.variantName,
+        items: input.items,
+        precio_venta_usd: input.precio_venta_usd,
         generated_at: new Date().toISOString(),
+        modelImageDataUrl,
+        logoDataUrl,
       }),
     );
     const base64 = Buffer.from(buf).toString("base64");

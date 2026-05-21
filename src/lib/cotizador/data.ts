@@ -1,6 +1,7 @@
 import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { adminGetFhsConfig } from "@/lib/fhs-config/admin";
+import { resolveImageUrl } from "@/lib/models/storage";
 import type {
   ModelItemRow,
   ModelVariantRow,
@@ -16,6 +17,7 @@ export type QuoteModelSummary = {
   id: string;
   slug: string;
   name: string;
+  hero_image_url: string | null;
 };
 
 /**
@@ -41,12 +43,20 @@ export async function listQuoteModels(): Promise<QuoteModelSummary[]> {
   const supabase = createSupabaseAdminClient();
   const { data, error } = await supabase
     .from("models")
-    .select("id, slug, name")
+    .select("id, slug, name, image_keys")
     .eq("published", true)
     .order("sort_order", { ascending: true })
     .order("name", { ascending: true });
   if (error) throw error;
-  return (data ?? []) as QuoteModelSummary[];
+  return (data ?? []).map((m) => ({
+    id: m.id as string,
+    slug: m.slug as string,
+    name: m.name as string,
+    hero_image_url:
+      ((m.image_keys ?? []) as string[])[0]
+        ? resolveImageUrl(((m.image_keys ?? []) as string[])[0])
+        : null,
+  }));
 }
 
 export async function loadQuoteModelData(
@@ -56,12 +66,20 @@ export async function loadQuoteModelData(
 
   const { data: model, error: mErr } = await supabase
     .from("models")
-    .select("id, slug, name")
+    .select("id, slug, name, image_keys")
     .eq("id", modelId)
     .eq("published", true)
     .maybeSingle();
   if (mErr) throw mErr;
   if (!model) return null;
+
+  const heroKey = ((model.image_keys ?? []) as string[])[0];
+  const modelSummary: QuoteModelSummary = {
+    id: model.id as string,
+    slug: model.slug as string,
+    name: model.name as string,
+    hero_image_url: heroKey ? resolveImageUrl(heroKey) : null,
+  };
 
   const [variantsRes, itemsRes, config] = await Promise.all([
     supabase
@@ -91,7 +109,7 @@ export async function loadQuoteModelData(
   }
 
   return {
-    model: model as QuoteModelSummary,
+    model: modelSummary,
     variants: (variantsRes.data ?? []) as ModelVariantRow[],
     items: (itemsRes.data ?? []) as ModelItemRow[],
     prices,

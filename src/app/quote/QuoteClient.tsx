@@ -363,7 +363,7 @@ export function QuoteClient({
               </p>
               <p className="display-3 mt-2">{formatUsd(calc.precio_venta_usd)}</p>
               <p className="text-xs text-ink-subtle mt-1">
-                Precio por unidad · Plan 60/40 · USD
+                Precio por unidad · USD
               </p>
 
               <div className="mt-6 pt-6 border-t border-line">
@@ -376,6 +376,7 @@ export function QuoteClient({
                 userEmail={userEmail}
                 modelName={models.find((m) => m.id === selectedModelId)?.name ?? ""}
                 variantName={selectedVariant.name}
+                modelImageSrc={data.model.hero_image_url}
                 lines={calc.lines}
                 precioVenta={calc.precio_venta_usd}
                 onClose={() => runUpsertNow({ closed: true })}
@@ -414,6 +415,7 @@ function PdfButton({
   userEmail,
   modelName,
   variantName,
+  modelImageSrc,
   lines,
   precioVenta,
   onClose,
@@ -421,6 +423,7 @@ function PdfButton({
   userEmail: string;
   modelName: string;
   variantName: string;
+  modelImageSrc: string | null;
   lines: { item_id: string; name: string; qty: number }[];
   precioVenta: number;
   onClose: () => Promise<string | null>;
@@ -441,6 +444,7 @@ function PdfButton({
         variantName,
         items: lines.map((l) => ({ name: l.name, qty: l.qty })),
         precio_venta_usd: precioVenta,
+        modelImageSrc,
       });
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Error al generar el PDF.");
