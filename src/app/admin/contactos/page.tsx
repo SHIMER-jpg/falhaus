@@ -3,7 +3,6 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { requireAdmin } from "@/lib/auth/guard";
 import { adminListContactSubmissions } from "@/lib/contact-submissions/admin";
-import { CONTACT_USE_LABEL } from "@/lib/contact-submissions/types";
 import { MarkContactedButton } from "@/components/MarkContactedButton";
 
 export const metadata = { title: "Contactos — Admin" };
@@ -77,7 +76,7 @@ export default async function ContactosAdminPage(
                       </a>
                     </td>
                     <td className="px-4 py-3 text-ink-muted">
-                      {CONTACT_USE_LABEL[r.use_case] ?? r.use_case}
+                      {r.use_case}
                     </td>
                     <td className="px-4 py-3 text-ink-muted">
                       {new Date(r.created_at).toLocaleString("es-AR")}

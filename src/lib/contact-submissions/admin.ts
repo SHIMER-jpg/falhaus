@@ -1,7 +1,6 @@
 import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import type { ContactSubmissionRow, ContactUse } from "./types";
-import { CONTACT_USES } from "./types";
+import type { ContactModelOption, ContactSubmissionRow } from "./types";
 
 export type AdminListContactSubmissionsResult = {
   rows: ContactSubmissionRow[];
@@ -30,7 +29,7 @@ export type InsertContactSubmissionInput = {
   name: string;
   email: string;
   phone: string;
-  use_case: ContactUse;
+  use_case: string;
 };
 
 export async function adminInsertContactSubmission(
@@ -66,6 +65,14 @@ export async function adminSetContactSubmissionContacted(
   if (error) throw error;
 }
 
-export function isContactUse(value: string): value is ContactUse {
-  return (CONTACT_USES as readonly string[]).includes(value);
+export async function adminListContactModelOptions(): Promise<ContactModelOption[]> {
+  const supabase = createSupabaseAdminClient();
+  const { data, error } = await supabase
+    .from("models")
+    .select("slug, name")
+    .eq("published", true)
+    .order("sort_order", { ascending: true })
+    .order("name", { ascending: true });
+  if (error) throw error;
+  return (data ?? []) as ContactModelOption[];
 }

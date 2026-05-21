@@ -2,8 +2,8 @@
 
 import {
   adminInsertContactSubmission,
+  adminListContactModelOptions,
   adminSetContactSubmissionContacted,
-  isContactUse,
 } from "./admin";
 import { requireAdmin } from "@/lib/auth/guard";
 import { revalidatePath } from "next/cache";
@@ -22,7 +22,7 @@ export async function submitContactAction(
   const name = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
   const phone = String(formData.get("phone") ?? "").trim();
-  const useRaw = String(formData.get("use_case") ?? "").trim().toLowerCase();
+  const useRaw = String(formData.get("use_case") ?? "").trim();
 
   if (!name || !email || !phone || !useRaw) {
     return { status: "error", message: "Completá todos los campos." };
@@ -30,8 +30,10 @@ export async function submitContactAction(
   if (!EMAIL_RE.test(email)) {
     return { status: "error", message: "Ingresá un mail válido." };
   }
-  if (!isContactUse(useRaw)) {
-    return { status: "error", message: "Elegí un uso válido." };
+
+  const models = await adminListContactModelOptions();
+  if (!models.some((m) => m.name === useRaw)) {
+    return { status: "error", message: "Elegí un modelo válido." };
   }
 
   try {

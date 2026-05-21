@@ -6,11 +6,11 @@ import {
   submitContactAction,
   type SubmitContactState,
 } from "@/lib/contact-submissions/actions";
-import { CONTACT_USES, CONTACT_USE_LABEL } from "@/lib/contact-submissions/types";
+import type { ContactModelOption } from "@/lib/contact-submissions/types";
 
 const INITIAL: SubmitContactState = { status: "idle" };
 
-export function ContactoForm() {
+export function ContactoForm({ models }: { models: ContactModelOption[] }) {
   const [state, formAction, pending] = useActionState(submitContactAction, INITIAL);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -65,7 +65,7 @@ export function ContactoForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-use" className="eyebrow block mb-2">Uso</label>
+        <label htmlFor="contact-use" className="eyebrow block mb-2">Modelo de interés</label>
         <select
           id="contact-use"
           name="use_case"
@@ -74,9 +74,9 @@ export function ContactoForm() {
           className="w-full bg-bone border border-line px-3 py-2.5 text-ink focus:outline-none focus:border-forest"
           style={{ borderRadius: "var(--radius-sm)" }}
         >
-          <option value="" disabled>Elegí una opción</option>
-          {CONTACT_USES.map((u) => (
-            <option key={u} value={u}>{CONTACT_USE_LABEL[u]}</option>
+          <option value="" disabled>Elegí un modelo</option>
+          {models.map((m) => (
+            <option key={m.slug} value={m.name}>{m.name}</option>
           ))}
         </select>
       </div>

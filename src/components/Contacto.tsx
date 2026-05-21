@@ -1,5 +1,6 @@
 import { ArrowRight } from "./ArrowRight";
 import { ContactoForm } from "./ContactoForm";
+import { adminListContactModelOptions } from "@/lib/contact-submissions/admin";
 
 const ADDRESS = "Hipólito Yrigoyen 261, Martínez, Buenos Aires, Argentina";
 const MAP_SRC = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
@@ -7,7 +8,8 @@ const PHONE_DISPLAY = "+54 9 11 4446-0130";
 const PHONE_WA = "5491144460130";
 const EMAIL = "info@falhaus.com";
 
-export function Contacto() {
+export async function Contacto() {
+  const models = await adminListContactModelOptions();
   return (
     <section id="contacto" className="border-t border-line bg-bone">
       <div className="container-page py-16 sm:py-24">
@@ -30,7 +32,7 @@ export function Contacto() {
             <h3 className="font-display text-2xl text-ink mb-6 leading-snug">
               Contanos un poco sobre tu proyecto.
             </h3>
-            <ContactoForm />
+            <ContactoForm models={models} />
           </div>
 
           <div className="flex flex-col gap-6">
