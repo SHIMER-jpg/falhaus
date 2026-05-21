@@ -33,7 +33,14 @@ const COLORS = {
   inkSubtle:  "#8a8a85",
   line:       "#e3dccf",
   forest:     "#2a3d2e",
-  bone90:     "#faf7f2",
+};
+
+// Company info — single source of truth for the PDF letterhead.
+const COMPANY = {
+  name:    "FALHAUS S.R.L.",
+  cuit:    "30-71935274-6",
+  address: "Hipólito Yrigoyen 261, Martínez",
+  region:  "Provincia de Buenos Aires — Argentina",
 };
 
 const styles = StyleSheet.create({
@@ -51,26 +58,14 @@ const styles = StyleSheet.create({
   headerRow: {
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "flex-start",
-    marginBottom: 24,
+    alignItems: "center",
+    marginBottom: 28,
   },
-  logoBlock: { flexDirection: "row", alignItems: "center", gap: 10 },
-  logo: { width: 36, height: 44 },
-  brandText: { fontFamily: "Helvetica-Bold", fontSize: 22, color: COLORS.ink, letterSpacing: -0.3 },
-  brandTagline: {
-    fontSize: 8,
-    color: COLORS.inkSubtle,
-    letterSpacing: 1.4,
-    textTransform: "uppercase",
-    marginTop: 2,
-  },
+  // Horizontal isologo with tagline baked in — no side text needed.
+  logoHorizontal: { width: 150, height: 44, objectFit: "contain" },
   titleBlock: { alignItems: "flex-end" },
   title: { fontSize: 30, fontFamily: "Helvetica-Bold", color: COLORS.ink },
-  titleNumber: {
-    fontSize: 11,
-    color: COLORS.inkSubtle,
-    marginTop: 2,
-  },
+  titleNumber: { fontSize: 11, color: COLORS.inkSubtle, marginTop: 2 },
 
   // — Company / date row
   metaRow: {
@@ -84,22 +79,6 @@ const styles = StyleSheet.create({
   dateBlock: { alignItems: "flex-end" },
   dateLabel: { fontSize: 10, color: COLORS.inkSubtle },
   dateValue: { fontSize: 11, color: COLORS.ink, marginTop: 2 },
-
-  // — Recipient row
-  paraRow: { flexDirection: "row", gap: 60, marginBottom: 24 },
-  paraLabel: { fontSize: 10, color: COLORS.inkSubtle, marginBottom: 4 },
-  paraValue: { fontFamily: "Helvetica-Bold", fontSize: 11, color: COLORS.ink },
-
-  // — Hero image
-  heroWrap: {
-    width: "100%",
-    height: 180,
-    marginBottom: 18,
-    backgroundColor: COLORS.sand,
-    overflow: "hidden",
-    borderRadius: 4,
-  },
-  heroImage: { width: "100%", height: "100%", objectFit: "cover" },
 
   // — Section title (model + variant)
   modelTitle: { fontFamily: "Helvetica-Bold", fontSize: 14, marginBottom: 14 },
@@ -151,11 +130,7 @@ const styles = StyleSheet.create({
     fontFamily: "Helvetica-Bold",
     color: COLORS.forest,
   },
-  totalIva: {
-    fontSize: 11,
-    color: COLORS.inkMuted,
-    marginLeft: 6,
-  },
+  totalIva: { fontSize: 11, color: COLORS.inkMuted, marginLeft: 6 },
   totalSub: {
     flexDirection: "row",
     justifyContent: "flex-end",
@@ -175,7 +150,7 @@ const styles = StyleSheet.create({
   },
   notesBody: { fontSize: 10, color: COLORS.ink, lineHeight: 1.5, marginBottom: 12 },
 
-  // — Footer
+  // — Footer (fixed at bottom of each page)
   footer: {
     position: "absolute",
     bottom: 28,
@@ -189,15 +164,25 @@ const styles = StyleSheet.create({
     fontSize: 8,
     color: COLORS.inkSubtle,
   },
-});
 
-// Company info from the reference PDF — adjust here when FHS confirms it.
-const COMPANY = {
-  name:    "6 PIERNAS S.R.L.",
-  cuit:    "30-71758462-3",
-  address: "Hipólito Yrigoyen 261, Martínez",
-  region:  "Provincia de Buenos Aires — Argentina",
-};
+  // — Page 2: full-bleed illustrative photo
+  photoPage: {
+    backgroundColor: COLORS.bone,
+    padding: 0,
+    fontFamily: "Helvetica",
+  },
+  photoImage: { width: "100%", height: "100%", objectFit: "cover" },
+  photoCaption: {
+    position: "absolute",
+    bottom: 32,
+    left: 48,
+    right: 48,
+    fontSize: 9,
+    color: COLORS.bone,
+    letterSpacing: 1.4,
+    textTransform: "uppercase",
+  },
+});
 
 function formatDateEsAr(iso: string): string {
   const d = new Date(iso);
@@ -228,21 +213,19 @@ export function QuotePdf(input: QuotePdfInput) {
   const number = input.quoteNumber ?? quoteNumberFromDate(input.generated_at);
   const total = formatUsd(input.precio_venta_usd);
   const ivaLabel = `+ IVA ${formatPct(input.iva_pct)}%`;
+  const hasPhoto = !!input.modelImageDataUrl;
 
   return (
     <Document author="Falhaus" title={`Presupuesto Falhaus #${number}`}>
+      {/* ── Page 1 ─ Detail ───────────────────────────────────────────── */}
       <Page size="A4" style={styles.page}>
         {/* Header */}
         <View style={styles.headerRow}>
-          <View style={styles.logoBlock}>
-            {input.logoDataUrl ? (
-              <Image src={input.logoDataUrl} style={styles.logo} />
-            ) : null}
-            <View>
-              <Text style={styles.brandText}>Falhaus</Text>
-              <Text style={styles.brandTagline}>lo tuyo merece lugar</Text>
-            </View>
-          </View>
+          {input.logoDataUrl ? (
+            <Image src={input.logoDataUrl} style={styles.logoHorizontal} />
+          ) : (
+            <View />
+          )}
           <View style={styles.titleBlock}>
             <Text style={styles.title}>Presupuesto</Text>
             <Text style={styles.titleNumber}># {number}</Text>
@@ -262,21 +245,6 @@ export function QuotePdf(input: QuotePdfInput) {
             <Text style={styles.dateValue}>{dateText}</Text>
           </View>
         </View>
-
-        {/* Recipient */}
-        <View style={styles.paraRow}>
-          <View>
-            <Text style={styles.paraLabel}>Para:</Text>
-            <Text style={styles.paraValue}>{input.userEmail || "—"}</Text>
-          </View>
-        </View>
-
-        {/* Hero image */}
-        {input.modelImageDataUrl ? (
-          <View style={styles.heroWrap}>
-            <Image src={input.modelImageDataUrl} style={styles.heroImage} />
-          </View>
-        ) : null}
 
         {/* Model name + variant */}
         <Text style={styles.modelTitle}>
@@ -335,6 +303,16 @@ export function QuotePdf(input: QuotePdfInput) {
           <Text>www.falhaus.com</Text>
         </View>
       </Page>
+
+      {/* ── Page 2 ─ Illustrative photo of the model ─────────────────── */}
+      {hasPhoto ? (
+        <Page size="A4" style={styles.photoPage}>
+          <Image src={input.modelImageDataUrl as string} style={styles.photoImage} />
+          <Text style={styles.photoCaption}>
+            Falhaus {input.modelName} · {input.variantName} · imagen ilustrativa
+          </Text>
+        </Page>
+      ) : null}
     </Document>
   );
 }

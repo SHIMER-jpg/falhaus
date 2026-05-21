@@ -79,7 +79,7 @@ export async function generateQuotePdfAction(
 
     const [modelImageDataUrl, logoDataUrl] = await Promise.all([
       loadImageAsDataUrl(input.modelImageSrc ?? null),
-      loadImageAsDataUrl("/falhaus/logo-iso.png"),
+      loadImageAsDataUrl("/FALHAUS_ISOLOGO_HORIZONTAL_CLAIM.png"),
     ]);
 
     const buf = await renderToBuffer(

@@ -111,7 +111,7 @@ export function HeroSplit() {
         }}
       >
         <Image
-          src="/nomada/nomada-hero.png"
+          src="/hero.png"
           // Previously: /nova/nova-hero.png, /horizonte/HORIZONTE-HERO.png
           alt=""
           fill

@@ -10,13 +10,28 @@ import { ResellerLinkCard } from "@/components/ResellerLinkCard";
 export const metadata = { title: "Cotizaciones — Admin" };
 export const dynamic = "force-dynamic";
 
-export default async function CotizacionesAdminPage() {
+const PAGE_SIZE = 25;
+
+export default async function CotizacionesAdminPage(
+  props: PageProps<"/admin/cotizaciones">,
+) {
   await requireAdmin();
-  const [sessions, origin] = await Promise.all([
-    adminListQuoteSessions(),
+  const searchParams = await props.searchParams;
+  const pageParam = Array.isArray(searchParams.page)
+    ? searchParams.page[0]
+    : searchParams.page;
+  const parsedPage = Number.parseInt(pageParam ?? "1", 10);
+  const page = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+
+  const [{ rows: sessions, total }, origin] = await Promise.all([
+    adminListQuoteSessions({ page, pageSize: PAGE_SIZE }),
     getSiteOrigin(),
   ]);
   const quoteUrl = origin ? `${origin}/quote` : "/quote";
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const rangeStart = total === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
+  const rangeEnd = Math.min(currentPage * PAGE_SIZE, total);
 
   return (
     <>
@@ -92,6 +107,46 @@ export default async function CotizacionesAdminPage() {
               </tbody>
             </table>
           </div>
+
+          {total > 0 && (
+            <div className="mt-4 flex items-center justify-between gap-4 text-sm text-ink-muted">
+              <p>
+                Mostrando <span className="text-ink">{rangeStart}</span>–
+                <span className="text-ink">{rangeEnd}</span> de{" "}
+                <span className="text-ink">{total}</span>
+              </p>
+              <div className="flex items-center gap-2">
+                {currentPage > 1 ? (
+                  <Link
+                    href={`/admin/cotizaciones?page=${currentPage - 1}`}
+                    className="btn-secondary"
+                  >
+                    ← Anterior
+                  </Link>
+                ) : (
+                  <span className="btn-secondary opacity-40 pointer-events-none">
+                    ← Anterior
+                  </span>
+                )}
+                <span className="px-2">
+                  Página <span className="text-ink">{currentPage}</span> de{" "}
+                  <span className="text-ink">{totalPages}</span>
+                </span>
+                {currentPage < totalPages ? (
+                  <Link
+                    href={`/admin/cotizaciones?page=${currentPage + 1}`}
+                    className="btn-secondary"
+                  >
+                    Siguiente →
+                  </Link>
+                ) : (
+                  <span className="btn-secondary opacity-40 pointer-events-none">
+                    Siguiente →
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       </main>
       <Footer />

@@ -6,15 +6,30 @@ import type {
   QuoteSessionSummary,
 } from "./types";
 
-export async function adminListQuoteSessions(): Promise<QuoteSessionSummary[]> {
+export type AdminListQuoteSessionsResult = {
+  rows: QuoteSessionSummary[];
+  total: number;
+};
+
+export async function adminListQuoteSessions(
+  { page = 1, pageSize = 25 }: { page?: number; pageSize?: number } = {},
+): Promise<AdminListQuoteSessionsResult> {
   const supabase = createSupabaseAdminClient();
-  const { data, error } = await supabase
+  const from = (page - 1) * pageSize;
+  const to = from + pageSize - 1;
+  const { data, error, count } = await supabase
     .from("quote_sessions")
-    .select("id, user_email, model_name, variant_name, last_total_usd, closed, updated_at")
+    .select(
+      "id, user_email, model_name, variant_name, last_total_usd, closed, updated_at",
+      { count: "exact" },
+    )
     .order("updated_at", { ascending: false })
-    .limit(200);
+    .range(from, to);
   if (error) throw error;
-  return (data ?? []) as QuoteSessionSummary[];
+  return {
+    rows: (data ?? []) as QuoteSessionSummary[],
+    total: count ?? 0,
+  };
 }
 
 export async function adminGetQuoteSession(id: string): Promise<QuoteSessionRow | null> {

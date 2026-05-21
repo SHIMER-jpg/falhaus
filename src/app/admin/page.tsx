@@ -81,6 +81,13 @@ export default async function AdminPage() {
                 tilt={-3}
               />
               <AdminCard
+                href="/admin/contactos"
+                eyebrow="Contactos"
+                title="Últimos contactos"
+                description="Formularios enviados desde la home. Marcalos como contactados."
+                tilt={5}
+              />
+              <AdminCard
                 href="/admin/configuraciones"
                 eyebrow="Configuraciones"
                 title="Variables del cotizador"

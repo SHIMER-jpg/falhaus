@@ -9,7 +9,7 @@ export function Hero() {
       <div className="absolute inset-0">
         {/* Mobile base: modular house (no split overlay on mobile) */}
         <Image
-          src="/horizonte/HORIZONTE-HERO.png"
+          src="/hero.png"
           alt="Casa modular Falhaus Horizonte"
           fill
           priority
