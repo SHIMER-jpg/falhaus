@@ -22,14 +22,18 @@
   --color-background: var(--color-bone);
   --color-foreground: var(--color-ink);
 
-  /* Fonts — defaults; layout.tsx overrides --font-sans / --font-display
-     inline based on the active theme.json selection. */
+  /* Fonts — defaults; layout.tsx overrides --font-sans / --font-display /
+     --font-label inline based on the active theme.json selection. */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-label: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   /* Variable knobs the studio can tune (also overridden inline). */
   --display-weight: 300;
   --display-tracking: -0.02em;
+  --label-weight: 500;
+  --label-tracking: 0.18em;
+  --label-transform: uppercase;
   --body-weight: 400;
 
   /* Type scale (mobile-first; pages use responsive prefixes for desktop) */
@@ -75,12 +79,17 @@
    ========================================================================== */
 @layer base {
   html {
+    /* Disable rubber-band overscroll past the top/bottom of the page so
+       there's no whitespace pulled in beyond the hero or the footer. */
+    overscroll-behavior: none;
+    background-color: var(--color-background);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
   body {
+    overscroll-behavior: none;
     background: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -100,7 +109,11 @@
    ========================================================================== */
 @layer components {
   .eyebrow {
-    @apply text-xs uppercase tracking-[0.18em] font-medium text-ink-muted;
+    font-family: var(--font-label);
+    font-weight: var(--label-weight);
+    letter-spacing: var(--label-tracking);
+    text-transform: var(--label-transform);
+    @apply text-xs text-ink-muted;
   }
 
   .display-1 {

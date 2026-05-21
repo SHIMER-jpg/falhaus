@@ -9,7 +9,13 @@ export type DisplayFontKey =
   | "playfair"
   | "cormorant"
   | "dm-serif"
-  | "space-grotesk";
+  | "space-grotesk"
+  | "eb-garamond"
+  | "bodoni-moda"
+  | "newsreader"
+  | "lora"
+  | "crimson-pro"
+  | "spectral";
 
 export type SansFontKey =
   | "inter"
@@ -17,7 +23,33 @@ export type SansFontKey =
   | "dm-sans"
   | "manrope"
   | "plex-sans"
-  | "work-sans";
+  | "work-sans"
+  | "archivo"
+  | "onest"
+  | "outfit"
+  | "bricolage"
+  | "albert-sans"
+  | "hanken-grotesk";
+
+/**
+ * Labels (eyebrows) can pick from monospaces — where character matters
+ * most — and a curated set of distinctive sans/displays that read well
+ * at tiny uppercase sizes.
+ */
+export type LabelFontKey =
+  // monos
+  | "jetbrains-mono"
+  | "geist-mono"
+  | "plex-mono"
+  | "space-mono"
+  | "fira-code"
+  // distinctive sans
+  | "space-grotesk"
+  | "archivo"
+  | "plex-sans"
+  | "work-sans"
+  | "geist"
+  | "inter";
 
 export type RadiusPreset = "sharp" | "soft" | "pill";
 
@@ -25,10 +57,16 @@ export type ThemeConfig = {
   fonts: {
     display: DisplayFontKey;
     sans: SansFontKey;
+    label: LabelFontKey;
   };
   display: {
     weight: 300 | 400 | 500 | 600;
     tracking: string; // e.g. "-0.02em"
+  };
+  label: {
+    weight: 300 | 400 | 500 | 600 | 700;
+    tracking: string;   // e.g. "0.18em"
+    uppercase: boolean;
   };
   body: {
     weight: 400 | 500;
@@ -53,10 +91,16 @@ export const DEFAULT_THEME: ThemeConfig = {
   fonts: {
     display: "fraunces",
     sans: "inter",
+    label: "inter",
   },
   display: {
     weight: 300,
     tracking: "-0.02em",
+  },
+  label: {
+    weight: 500,
+    tracking: "0.18em",
+    uppercase: true,
   },
   body: {
     weight: 400,
@@ -77,29 +121,57 @@ export const DEFAULT_THEME: ThemeConfig = {
   radius: "soft",
 };
 
+type FontEntry = { label: string; cssVar: string; stack: string };
+
 /**
  * Catalog of available fonts. The cssVar values must match the variables
  * declared in `src/lib/fonts.ts`.
  */
 export const FONT_CATALOG: {
-  display: Record<DisplayFontKey, { label: string; cssVar: string; stack: string }>;
-  sans: Record<SansFontKey, { label: string; cssVar: string; stack: string }>;
+  display: Record<DisplayFontKey, FontEntry>;
+  sans: Record<SansFontKey, FontEntry>;
+  label: Record<LabelFontKey, FontEntry>;
 } = {
   display: {
-    fraunces:           { label: "Fraunces",           cssVar: "--font-fraunces",         stack: "serif" },
-    "instrument-serif": { label: "Instrument Serif",   cssVar: "--font-instrument-serif", stack: "serif" },
-    playfair:           { label: "Playfair Display",   cssVar: "--font-playfair",         stack: "serif" },
-    cormorant:          { label: "Cormorant Garamond", cssVar: "--font-cormorant",        stack: "serif" },
-    "dm-serif":         { label: "DM Serif Display",   cssVar: "--font-dm-serif",         stack: "serif" },
-    "space-grotesk":    { label: "Space Grotesk",      cssVar: "--font-space-grotesk",    stack: "sans-serif" },
+    fraunces:           { label: "Fraunces",            cssVar: "--font-fraunces",          stack: "serif" },
+    "instrument-serif": { label: "Instrument Serif",    cssVar: "--font-instrument-serif",  stack: "serif" },
+    playfair:           { label: "Playfair Display",    cssVar: "--font-playfair",          stack: "serif" },
+    cormorant:          { label: "Cormorant Garamond",  cssVar: "--font-cormorant",         stack: "serif" },
+    "dm-serif":         { label: "DM Serif Display",    cssVar: "--font-dm-serif",          stack: "serif" },
+    "space-grotesk":    { label: "Space Grotesk",       cssVar: "--font-space-grotesk",     stack: "sans-serif" },
+    "eb-garamond":      { label: "EB Garamond",         cssVar: "--font-eb-garamond",       stack: "serif" },
+    "bodoni-moda":      { label: "Bodoni Moda",         cssVar: "--font-bodoni-moda",       stack: "serif" },
+    newsreader:         { label: "Newsreader",          cssVar: "--font-newsreader",        stack: "serif" },
+    lora:               { label: "Lora",                cssVar: "--font-lora",              stack: "serif" },
+    "crimson-pro":      { label: "Crimson Pro",         cssVar: "--font-crimson-pro",       stack: "serif" },
+    spectral:           { label: "Spectral",            cssVar: "--font-spectral",          stack: "serif" },
   },
   sans: {
-    inter:       { label: "Inter",          cssVar: "--font-inter",      stack: "sans-serif" },
-    geist:       { label: "Geist",          cssVar: "--font-geist",      stack: "sans-serif" },
-    "dm-sans":   { label: "DM Sans",        cssVar: "--font-dm-sans",    stack: "sans-serif" },
-    manrope:     { label: "Manrope",        cssVar: "--font-manrope",    stack: "sans-serif" },
-    "plex-sans": { label: "IBM Plex Sans",  cssVar: "--font-plex-sans",  stack: "sans-serif" },
-    "work-sans": { label: "Work Sans",      cssVar: "--font-work-sans",  stack: "sans-serif" },
+    inter:           { label: "Inter",             cssVar: "--font-inter",          stack: "sans-serif" },
+    geist:           { label: "Geist",             cssVar: "--font-geist",          stack: "sans-serif" },
+    "dm-sans":       { label: "DM Sans",           cssVar: "--font-dm-sans",        stack: "sans-serif" },
+    manrope:         { label: "Manrope",           cssVar: "--font-manrope",        stack: "sans-serif" },
+    "plex-sans":     { label: "IBM Plex Sans",     cssVar: "--font-plex-sans",      stack: "sans-serif" },
+    "work-sans":     { label: "Work Sans",         cssVar: "--font-work-sans",      stack: "sans-serif" },
+    archivo:         { label: "Archivo",           cssVar: "--font-archivo",        stack: "sans-serif" },
+    onest:           { label: "Onest",             cssVar: "--font-onest",          stack: "sans-serif" },
+    outfit:          { label: "Outfit",            cssVar: "--font-outfit",         stack: "sans-serif" },
+    bricolage:       { label: "Bricolage Grotesque", cssVar: "--font-bricolage",    stack: "sans-serif" },
+    "albert-sans":   { label: "Albert Sans",       cssVar: "--font-albert-sans",    stack: "sans-serif" },
+    "hanken-grotesk":{ label: "Hanken Grotesk",    cssVar: "--font-hanken-grotesk", stack: "sans-serif" },
+  },
+  label: {
+    "jetbrains-mono": { label: "JetBrains Mono",   cssVar: "--font-jetbrains-mono", stack: "monospace" },
+    "geist-mono":     { label: "Geist Mono",       cssVar: "--font-geist-mono",     stack: "monospace" },
+    "plex-mono":      { label: "IBM Plex Mono",    cssVar: "--font-plex-mono",      stack: "monospace" },
+    "space-mono":     { label: "Space Mono",       cssVar: "--font-space-mono",     stack: "monospace" },
+    "fira-code":      { label: "Fira Code",        cssVar: "--font-fira-code",      stack: "monospace" },
+    "space-grotesk":  { label: "Space Grotesk",    cssVar: "--font-space-grotesk",  stack: "sans-serif" },
+    archivo:          { label: "Archivo",          cssVar: "--font-archivo",        stack: "sans-serif" },
+    "plex-sans":      { label: "IBM Plex Sans",    cssVar: "--font-plex-sans",      stack: "sans-serif" },
+    "work-sans":      { label: "Work Sans",        cssVar: "--font-work-sans",      stack: "sans-serif" },
+    geist:            { label: "Geist",            cssVar: "--font-geist",          stack: "sans-serif" },
+    inter:            { label: "Inter",            cssVar: "--font-inter",          stack: "sans-serif" },
   },
 };
 

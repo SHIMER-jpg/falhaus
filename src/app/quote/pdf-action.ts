@@ -89,6 +89,7 @@ export async function generateQuotePdfAction(
         variantName: input.variantName,
         items: input.items,
         precio_venta_usd: input.precio_venta_usd,
+        iva_pct: input.iva_pct,
         generated_at: new Date().toISOString(),
         modelImageDataUrl,
         logoDataUrl,

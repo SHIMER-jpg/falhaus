@@ -23,6 +23,7 @@ function mergeTheme(base: ThemeConfig, patch: Partial<ThemeConfig>): ThemeConfig
   return {
     fonts:   { ...base.fonts,   ...(patch.fonts   ?? {}) },
     display: { ...base.display, ...(patch.display ?? {}) },
+    label:   { ...base.label,   ...(patch.label   ?? {}) },
     body:    { ...base.body,    ...(patch.body    ?? {}) },
     colors:  { ...base.colors,  ...(patch.colors  ?? {}) },
     radius:  patch.radius ?? base.radius,

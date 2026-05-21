@@ -15,6 +15,7 @@ export type QuotePdfInput = {
   variantName: string;
   items: { name: string; qty: number }[];
   precio_venta_usd: number;
+  iva_pct: number;
   generated_at: string; // ISO
   // Optional embedded images (base64 data URLs, prepared in pdf-action.ts).
   modelImageDataUrl?: string | null;
@@ -150,6 +151,11 @@ const styles = StyleSheet.create({
     fontFamily: "Helvetica-Bold",
     color: COLORS.forest,
   },
+  totalIva: {
+    fontSize: 11,
+    color: COLORS.inkMuted,
+    marginLeft: 6,
+  },
   totalSub: {
     flexDirection: "row",
     justifyContent: "flex-end",
@@ -198,6 +204,15 @@ function formatDateEsAr(iso: string): string {
   return d.toLocaleDateString("es-AR", { day: "2-digit", month: "long", year: "numeric" });
 }
 
+function formatPct(n: number): string {
+  // Drop trailing zeros — 10.5 → "10,5", 10 → "10", 21 → "21".
+  return n
+    .toFixed(2)
+    .replace(/0+$/, "")
+    .replace(/\.$/, "")
+    .replace(".", ",");
+}
+
 function quoteNumberFromDate(iso: string): string {
   const d = new Date(iso);
   const y = String(d.getFullYear()).slice(-2);
@@ -212,6 +227,7 @@ export function QuotePdf(input: QuotePdfInput) {
   const dateText = formatDateEsAr(input.generated_at);
   const number = input.quoteNumber ?? quoteNumberFromDate(input.generated_at);
   const total = formatUsd(input.precio_venta_usd);
+  const ivaLabel = `+ IVA ${formatPct(input.iva_pct)}%`;
 
   return (
     <Document author="Falhaus" title={`Presupuesto Falhaus #${number}`}>
@@ -292,6 +308,7 @@ export function QuotePdf(input: QuotePdfInput) {
         <View style={styles.totalRow}>
           <Text style={styles.totalLabel}>Total</Text>
           <Text style={styles.totalValue}>{total}</Text>
+          <Text style={styles.totalIva}>{ivaLabel}</Text>
         </View>
         <View style={styles.totalSub}>
           <Text style={styles.totalSubText}>Precio por unidad, en dólares (USD).</Text>

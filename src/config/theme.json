@@ -1,14 +1,20 @@
 {
   "fonts": {
     "display": "space-grotesk",
-    "sans": "work-sans"
+    "sans": "outfit",
+    "label": "fira-code"
   },
   "display": {
     "weight": 600,
     "tracking": "-0.050em"
   },
+  "label": {
+    "weight": 400,
+    "tracking": "0.010em",
+    "uppercase": true
+  },
   "body": {
-    "weight": 500
+    "weight": 400
   },
   "colors": {
     "bone": "#faf7f2",

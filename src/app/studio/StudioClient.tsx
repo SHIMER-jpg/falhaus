@@ -5,6 +5,7 @@ import {
   FONT_CATALOG,
   RADIUS_PRESETS,
   type DisplayFontKey,
+  type LabelFontKey,
   type RadiusPreset,
   type SansFontKey,
   type ThemeConfig,
@@ -91,8 +92,9 @@ export function StudioClient({
         {/* CONTROLS */}
         <aside className="space-y-10 lg:sticky lg:top-6 lg:self-start lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto lg:pr-4">
           <Section title="Tipografía">
+          <SubSection title="Títulos">
             <FontPicker
-              label="Display"
+              label="Familia"
               value={theme.fonts.display}
               options={FONT_CATALOG.display}
               onChange={(v) =>
@@ -100,7 +102,7 @@ export function StudioClient({
               }
             />
             <RangeRow
-              label="Display weight"
+              label="Peso"
               min={300}
               max={600}
               step={100}
@@ -111,11 +113,61 @@ export function StudioClient({
               format={(n) => `${n}`}
             />
             <TrackingPicker
+              label="Tracking"
               value={theme.display.tracking}
               onChange={(v) => update("display", { ...theme.display, tracking: v })}
+              min={-0.05}
+              max={0.05}
+              step={0.005}
             />
+          </SubSection>
+
+          <SubSection title="Labels (eyebrows)">
             <FontPicker
-              label="Body"
+              label="Familia"
+              value={theme.fonts.label}
+              options={FONT_CATALOG.label}
+              onChange={(v) =>
+                update("fonts", { ...theme.fonts, label: v as LabelFontKey })
+              }
+            />
+            <RangeRow
+              label="Peso"
+              min={300}
+              max={700}
+              step={100}
+              value={theme.label.weight}
+              onChange={(n) =>
+                update("label", { ...theme.label, weight: n as 300 | 400 | 500 | 600 | 700 })
+              }
+              format={(n) => `${n}`}
+            />
+            <TrackingPicker
+              label="Tracking"
+              value={theme.label.tracking}
+              onChange={(v) => update("label", { ...theme.label, tracking: v })}
+              min={0}
+              max={0.3}
+              step={0.01}
+            />
+            <label className="flex items-center justify-between text-sm gap-3 pt-1">
+              <span className="text-ink-muted text-xs uppercase tracking-wider">
+                Uppercase
+              </span>
+              <input
+                type="checkbox"
+                checked={theme.label.uppercase}
+                onChange={(e) =>
+                  update("label", { ...theme.label, uppercase: e.target.checked })
+                }
+                className="h-4 w-4 accent-forest"
+              />
+            </label>
+          </SubSection>
+
+          <SubSection title="Body">
+            <FontPicker
+              label="Familia"
               value={theme.fonts.sans}
               options={FONT_CATALOG.sans}
               onChange={(v) =>
@@ -123,7 +175,7 @@ export function StudioClient({
               }
             />
             <RangeRow
-              label="Body weight"
+              label="Peso"
               min={400}
               max={500}
               step={100}
@@ -131,6 +183,7 @@ export function StudioClient({
               onChange={(n) => update("body", { weight: n as 400 | 500 })}
               format={(n) => `${n}`}
             />
+          </SubSection>
           </Section>
 
           <Section title="Color">
@@ -353,29 +406,46 @@ function RangeRow({
 }
 
 function TrackingPicker({
+  label = "Tracking",
   value,
   onChange,
+  min = -0.05,
+  max = 0.05,
+  step = 0.005,
 }: {
+  label?: string;
   value: string;
   onChange: (v: string) => void;
+  min?: number;
+  max?: number;
+  step?: number;
 }) {
   const numeric = useMemo(() => parseFloat(value.replace("em", "")) || 0, [value]);
   return (
     <label className="block text-sm">
       <span className="text-ink-muted text-xs uppercase tracking-wider flex justify-between mb-1.5">
-        <span>Display tracking</span>
+        <span>{label}</span>
         <span className="font-mono text-ink">{value}</span>
       </span>
       <input
         type="range"
-        min={-0.05}
-        max={0.05}
-        step={0.005}
+        min={min}
+        max={max}
+        step={step}
         value={numeric}
         onChange={(e) => onChange(`${Number(e.target.value).toFixed(3)}em`)}
         className="w-full accent-forest"
       />
     </label>
+  );
+}
+
+function SubSection({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="space-y-3 border-t border-line pt-5 first:border-t-0 first:pt-0">
+      <p className="text-xs font-medium uppercase tracking-[0.16em] text-ink">{title}</p>
+      <div className="space-y-3">{children}</div>
+    </section>
   );
 }
 

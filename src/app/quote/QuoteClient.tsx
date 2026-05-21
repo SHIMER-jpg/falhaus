@@ -12,6 +12,14 @@ import { upsertQuoteSessionAction } from "./session-actions";
 
 type QtyMap = Record<string, number>; // item_id → qty
 
+function formatIvaPct(n: number): string {
+  return n
+    .toFixed(2)
+    .replace(/0+$/, "")
+    .replace(/\.$/, "")
+    .replace(".", ",");
+}
+
 /**
  * Returns the price map for the requested variant. If that variant has no
  * prices loaded (admin hasn't filled them in yet), falls back to the
@@ -362,6 +370,9 @@ export function QuoteClient({
                 {selectedVariant.name}
               </p>
               <p className="display-3 mt-2">{formatUsd(calc.precio_venta_usd)}</p>
+              <p className="text-sm text-ink-muted mt-1">
+                + IVA {formatIvaPct(data.config.iva_pct)}%
+              </p>
               <p className="text-xs text-ink-subtle mt-1">
                 Precio por unidad · USD
               </p>
@@ -379,6 +390,7 @@ export function QuoteClient({
                 modelImageSrc={data.model.hero_image_url}
                 lines={calc.lines}
                 precioVenta={calc.precio_venta_usd}
+                ivaPct={data.config.iva_pct}
                 onClose={() => runUpsertNow({ closed: true })}
               />
             </>
@@ -418,6 +430,7 @@ function PdfButton({
   modelImageSrc,
   lines,
   precioVenta,
+  ivaPct,
   onClose,
 }: {
   userEmail: string;
@@ -426,6 +439,7 @@ function PdfButton({
   modelImageSrc: string | null;
   lines: { item_id: string; name: string; qty: number }[];
   precioVenta: number;
+  ivaPct: number;
   onClose: () => Promise<string | null>;
 }) {
   const [downloading, setDownloading] = useState(false);
@@ -444,6 +458,7 @@ function PdfButton({
         variantName,
         items: lines.map((l) => ({ name: l.name, qty: l.qty })),
         precio_venta_usd: precioVenta,
+        iva_pct: ivaPct,
         modelImageSrc,
       });
     } catch (e) {

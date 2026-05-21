@@ -9,16 +9,25 @@ import type { CSSProperties } from "react";
 export function themeToCssVars(theme: ThemeConfig): CSSProperties {
   const displayFont = FONT_CATALOG.display[theme.fonts.display];
   const sansFont = FONT_CATALOG.sans[theme.fonts.sans];
+  const labelFont = FONT_CATALOG.label[theme.fonts.label];
   const radii = RADIUS_PRESETS[theme.radius];
 
   return {
     // Active font slots — point at the chosen font's CSS variable
     "--font-display": `var(${displayFont.cssVar}), ${displayFont.stack}`,
     "--font-sans":    `var(${sansFont.cssVar}), ${sansFont.stack}`,
+    "--font-label":   `var(${labelFont.cssVar}), ${labelFont.stack}`,
 
-    // Display + body weight & tracking
+    // Display weight & tracking
     "--display-weight":   String(theme.display.weight),
     "--display-tracking": theme.display.tracking,
+
+    // Label weight, tracking, transform
+    "--label-weight":    String(theme.label.weight),
+    "--label-tracking":  theme.label.tracking,
+    "--label-transform": theme.label.uppercase ? "uppercase" : "none",
+
+    // Body weight
     "--body-weight":      String(theme.body.weight),
 
     // Colors
