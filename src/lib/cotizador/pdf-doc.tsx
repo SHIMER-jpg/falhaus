@@ -165,22 +165,25 @@ const styles = StyleSheet.create({
     color: COLORS.inkSubtle,
   },
 
-  // — Page 2: full-bleed illustrative photo
-  photoPage: {
-    backgroundColor: COLORS.bone,
-    padding: 0,
-    fontFamily: "Helvetica",
-  },
-  photoImage: { width: "100%", height: "100%", objectFit: "cover" },
-  photoCaption: {
+  // — Illustrative photo band, pinned to the bottom of the page above the footer
+  photoBand: {
     position: "absolute",
-    bottom: 32,
     left: 48,
     right: 48,
-    fontSize: 9,
-    color: COLORS.bone,
+    bottom: 54,
+  },
+  photoBandImage: {
+    width: "100%",
+    height: 150,
+    borderRadius: 4,
+    objectFit: "cover",
+  },
+  photoBandCaption: {
+    fontSize: 8,
+    color: COLORS.inkSubtle,
     letterSpacing: 1.4,
     textTransform: "uppercase",
+    marginTop: 5,
   },
 });
 
@@ -297,22 +300,25 @@ export function QuotePdf(input: QuotePdfInput) {
           </Text>
         </View>
 
+        {/* Illustrative photo of the model — pinned above the footer */}
+        {hasPhoto ? (
+          <View style={styles.photoBand}>
+            <Image
+              src={input.modelImageDataUrl as string}
+              style={styles.photoBandImage}
+            />
+            <Text style={styles.photoBandCaption}>
+              Falhaus {input.modelName} · {input.variantName} · imagen ilustrativa
+            </Text>
+          </View>
+        ) : null}
+
         {/* Footer */}
         <View style={styles.footer} fixed>
           <Text>Falhaus · Casas modulares</Text>
           <Text>www.falhaus.com</Text>
         </View>
       </Page>
-
-      {/* ── Page 2 ─ Illustrative photo of the model ─────────────────── */}
-      {hasPhoto ? (
-        <Page size="A4" style={styles.photoPage}>
-          <Image src={input.modelImageDataUrl as string} style={styles.photoImage} />
-          <Text style={styles.photoCaption}>
-            Falhaus {input.modelName} · {input.variantName} · imagen ilustrativa
-          </Text>
-        </Page>
-      ) : null}
     </Document>
   );
 }
