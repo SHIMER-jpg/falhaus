@@ -25,7 +25,7 @@ export function Hero() {
           fill
           priority
           sizes="100vw"
-          className="hidden lg:block object-cover grayscale"
+          className="hidden lg:block object-cover grayscale scale-110 translate-y-[-8%]"
         />
         <div className="hidden lg:block absolute inset-0 bg-ink/40 pointer-events-none" />
 

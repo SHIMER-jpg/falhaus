@@ -101,7 +101,8 @@ export function HeroSplit() {
       className="absolute inset-0 cursor-ew-resize select-none"
       aria-hidden
     >
-      {/* Right-side modular overlay (zoomed in 10%), clipped to right of divider */}
+      {/* Right-side modular overlay (zoomed in 10%, nudged down on Y so the
+          house lines up with the gray base layer), clipped to right of divider */}
       <div
         ref={oldLayerRef}
         className="absolute inset-0 overflow-hidden"
@@ -116,7 +117,7 @@ export function HeroSplit() {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover scale-110"
+          className="object-cover scale-105"
         />
       </div>
 
