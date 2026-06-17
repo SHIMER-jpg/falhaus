@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { resolveImageUrl } from "@/lib/models";
+import { getPublicSiteConfig } from "@/lib/fhs-config/site";
 
 type Cover = {
   slug: string;
@@ -40,7 +41,10 @@ async function loadCovers(): Promise<Cover[]> {
 }
 
 export async function Modelos() {
-  const models = await loadCovers();
+  const [models, { usdPerM2 }] = await Promise.all([
+    loadCovers(),
+    getPublicSiteConfig(),
+  ]);
 
   return (
     <section id="modelos" className="border-t border-line bg-bone">
@@ -53,6 +57,10 @@ export async function Modelos() {
           <p className="body-sm text-ink-muted max-w-sm lg:text-right">
             Cada modelo está pensado para un uso distinto. Elegí el que mejor se
             adapta a tu proyecto.
+            <br />
+            <span className="text-ink">
+              Desde USD {usdPerM2.toLocaleString("es-AR")} / m².
+            </span>
           </p>
         </div>
 

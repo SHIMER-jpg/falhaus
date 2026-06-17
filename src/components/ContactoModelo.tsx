@@ -1,10 +1,9 @@
 import { ArrowRight } from "./ArrowRight";
+import { getPublicSiteConfig } from "@/lib/fhs-config/site";
 
-const PHONE_DISPLAY = "+54 9 11 4446-0130";
-const PHONE_WA = "5491144460130";
-const EMAIL = "info@falhaus.com";
-
-export function ContactoModelo({ modelName }: { modelName: string }) {
+export async function ContactoModelo({ modelName }: { modelName: string }) {
+  const { phoneDisplay: PHONE_DISPLAY, phoneWa: PHONE_WA, email: EMAIL } =
+    await getPublicSiteConfig();
   const msg = `Hola Falhaus, me interesa cotizar el modelo ${modelName}.`;
   const waUrl = `https://wa.me/${PHONE_WA}?text=${encodeURIComponent(msg)}`;
   const mailUrl = `mailto:${EMAIL}?subject=${encodeURIComponent(

@@ -18,6 +18,11 @@ const numeric = (label: string, opts: { allowOver100?: boolean } = {}) =>
     .refine((v) => opts.allowOver100 || v < 100, `${label} debe ser < 100.`);
 
 const schema = z.object({
+  usd_per_m2: numeric("Precio por m²", { allowOver100: true }),
+  cellphone: z
+    .string({ error: () => ({ message: "Celular: valor inválido." }) })
+    .trim()
+    .min(1, "Celular: completá el número."),
   profit_per_container_usd: numeric("Ganancia por contenedor", { allowOver100: true }),
   bank_expenses_pct: numeric("Gastos bancarios %"),
   freight_declared_per_container_usd: numeric("Flete declarado por contenedor", { allowOver100: true }),

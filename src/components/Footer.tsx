@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Wordmark } from "./Wordmark";
+import { getPublicSiteConfig } from "@/lib/fhs-config/site";
 
 const NAV = [
   { href: "/",          label: "Inicio" },
@@ -9,11 +10,9 @@ const NAV = [
   { href: "#contacto",  label: "Contacto" },
 ];
 
-const PHONE_DISPLAY = "+54 9 11 4446-0130";
-const PHONE_WA      = "5491144460130";
-const EMAIL         = "info@falhaus.com";
-
-export function Footer() {
+export async function Footer() {
+  const { phoneDisplay: PHONE_DISPLAY, phoneWa: PHONE_WA, email: EMAIL } =
+    await getPublicSiteConfig();
   return (
     <footer className="border-t border-line bg-bone-soft mt-auto">
       <div className="container-page py-14 sm:py-16">

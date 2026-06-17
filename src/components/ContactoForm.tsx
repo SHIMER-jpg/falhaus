@@ -10,12 +10,21 @@ import type { ContactModelOption } from "@/lib/contact-submissions/types";
 
 const INITIAL: SubmitContactState = { status: "idle" };
 
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+  }
+}
+
 export function ContactoForm({ models }: { models: ContactModelOption[] }) {
   const [state, formAction, pending] = useActionState(submitContactAction, INITIAL);
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    if (state.status === "ok") formRef.current?.reset();
+    if (state.status === "ok") {
+      formRef.current?.reset();
+      window.fbq?.("track", "Lead");
+    }
   }, [state.status]);
 
   return (

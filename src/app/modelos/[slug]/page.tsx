@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { ModeloGallery } from "@/components/ModeloGallery";
 import { ModeloMaterials } from "@/components/ModeloMaterials";
 import { Navbar } from "@/components/Navbar";
+import { getPublicSiteConfig } from "@/lib/fhs-config/site";
 import {
   getAdjacentModels,
   getModelDetailBySlug,
@@ -28,6 +29,7 @@ export default async function ModeloPage(props: PageProps<"/modelos/[slug]">) {
   if (!detail) notFound();
 
   const adjacent = await getAdjacentModels(slug);
+  const { usdPerM2 } = await getPublicSiteConfig();
 
   return (
     <>
@@ -49,6 +51,10 @@ export default async function ModeloPage(props: PageProps<"/modelos/[slug]">) {
             </div>
             <div className="lg:text-right">
               <p className="eyebrow mb-2">Cotización</p>
+              <p className="heading mb-3">
+                desde USD {usdPerM2.toLocaleString("es-AR")}
+                <span className="body-sm text-ink-muted"> / m²</span>
+              </p>
               <Link
                 href="#contacto-modelo"
                 className="btn-secondary inline-block"

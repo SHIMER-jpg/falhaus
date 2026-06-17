@@ -12,6 +12,8 @@ import type { FhsConfig } from "../fhs-config/types.ts";
 
 const CONFIG: FhsConfig = {
   id: 1,
+  usd_per_m2:                         710,
+  cellphone:                          "+54 9 11 2345-0507",
   profit_per_container_usd:           8000,
   bank_expenses_pct:                  6.5,
   freight_declared_per_container_usd: 1700,

@@ -1,15 +1,17 @@
 import { ArrowRight } from "./ArrowRight";
 import { ContactoForm } from "./ContactoForm";
 import { adminListContactModelOptions } from "@/lib/contact-submissions/admin";
+import { getPublicSiteConfig } from "@/lib/fhs-config/site";
 
 const ADDRESS = "Hipólito Yrigoyen 261, Martínez, Buenos Aires, Argentina";
 const MAP_SRC = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
-const PHONE_DISPLAY = "+54 9 11 4446-0130";
-const PHONE_WA = "5491144460130";
-const EMAIL = "info@falhaus.com";
 
 export async function Contacto() {
-  const models = await adminListContactModelOptions();
+  const [models, site] = await Promise.all([
+    adminListContactModelOptions(),
+    getPublicSiteConfig(),
+  ]);
+  const { phoneDisplay: PHONE_DISPLAY, phoneWa: PHONE_WA, email: EMAIL } = site;
   return (
     <section id="contacto" className="border-t border-line bg-bone">
       <div className="container-page py-16 sm:py-24">
