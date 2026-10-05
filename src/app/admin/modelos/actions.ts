@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { validateImageUpload } from "@/lib/models/image-upload";
 import { requireAdmin } from "@/lib/auth/guard";
 import {
   adminCreateModel,
@@ -15,7 +16,7 @@ import {
   adminUpdateModelCualidades,
   adminUpdateModelFicha,
   adminUpdateModelGeneral,
-  adminUploadImage,
+  adminCreateImageUpload,
 } from "@/lib/models/admin";
 
 export type ActionState =
@@ -292,21 +293,20 @@ export async function replaceVariantsAndPricesAction(
   }
 }
 
-export async function uploadImageAction(
+export async function createImageUploadAction(
   id: string,
-  formData: FormData,
-): Promise<{ key: string; url: string } | { error: string }> {
+  file: { size: number; type: string },
+): Promise<{ key: string; url: string; signedUrl: string } | { error: string }> {
   await requireAdmin();
-  const file = formData.get("file");
-  if (!(file instanceof File) || file.size === 0) {
-    return { error: "Archivo inválido." };
-  }
+  if (!z.string().uuid().safeParse(id).success) return { error: "Modelo inválido." };
+  const validationError = validateImageUpload(file);
+  if (validationError) return { error: validationError };
   try {
-    const key = await adminUploadImage(id, file);
+    const { key, signedUrl } = await adminCreateImageUpload(id, file.type);
     const { resolveImageUrl } = await import("@/lib/models/storage");
-    return { key, url: resolveImageUrl(key) };
+    return { key, signedUrl, url: resolveImageUrl(key) };
   } catch (e) {
-    return { error: e instanceof Error ? e.message : "Error al subir." };
+    return { error: e instanceof Error ? e.message : "Error al preparar la subida." };
   }
 }
 

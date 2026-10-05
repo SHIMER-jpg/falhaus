@@ -20,10 +20,11 @@ export default async function ConfiguracionesPage() {
           <div className="flex items-start justify-between gap-6 mb-8">
             <div>
               <p className="eyebrow">Admin · Configuraciones</p>
-              <h1 className="display-2 mt-3">Variables del cotizador</h1>
+              <h1 className="display-2 mt-3">Configuración del sitio y cotizador</h1>
               <p className="lede mt-3 max-w-2xl text-ink-muted">
-                Estos valores son internos de Falhaus y alimentan el cálculo de
-                impuestos, fletes y precio final. No se exponen al cliente.
+                Editá el precio de referencia por m² y el celular que se muestran
+                en el sitio. Las demás variables son internas y alimentan el
+                cálculo de impuestos, fletes y precio final.
               </p>
             </div>
             <Link href="/admin" className="btn-secondary">← Volver</Link>

@@ -163,22 +163,18 @@ export async function adminSetImageKeys(
   if (error) throw error;
 }
 
-export async function adminUploadImage(
+export async function adminCreateImageUpload(
   modelId: string,
-  file: File,
-): Promise<string> {
+  contentType: string,
+): Promise<{ key: string; signedUrl: string }> {
   const supabase = createSupabaseAdminClient();
-  const ext = file.name.split(".").pop()?.toLowerCase() ?? "bin";
-  const key = `${modelId}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-  const arrayBuf = await file.arrayBuffer();
-  const { error } = await supabase.storage
+  const ext = contentType.split("/")[1] === "jpeg" ? "jpg" : contentType.split("/")[1];
+  const key = `${modelId}/${crypto.randomUUID()}.${ext}`;
+  const { data, error } = await supabase.storage
     .from(MODEL_IMAGES_BUCKET)
-    .upload(key, new Uint8Array(arrayBuf), {
-      contentType: file.type || undefined,
-      upsert: false,
-    });
+    .createSignedUploadUrl(key);
   if (error) throw error;
-  return key;
+  return { key, signedUrl: data.signedUrl };
 }
 
 export async function adminRemoveImage(key: string): Promise<void> {

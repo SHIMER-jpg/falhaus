@@ -56,7 +56,7 @@ export async function updateFhsConfigAction(
 
   try {
     await adminUpdateFhsConfig(parsed.data, user.id);
-    revalidatePath("/admin/configuraciones");
+    revalidatePath("/", "layout");
     return { status: "success", message: "Configuración guardada." };
   } catch (e) {
     return { status: "error", message: e instanceof Error ? e.message : "Error inesperado." };

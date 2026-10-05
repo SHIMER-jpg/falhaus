@@ -1,9 +1,10 @@
 "use client";
 
+import { uploadToSignedImageUrl, validateImageUpload } from "@/lib/models/image-upload";
 import Image from "next/image";
 import { useActionState, useRef, useState, useTransition } from "react";
 import type { ModelEditPayload } from "@/lib/models";
-import { setImageKeysAction, uploadImageAction } from "../../actions";
+import { setImageKeysAction, createImageUploadAction } from "../../actions";
 import {
   FormActions,
   StatusMessage,
@@ -36,14 +37,23 @@ export function GalleryTab({
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadError(null);
-    const fd = new FormData();
-    fd.set("file", file);
+    const validationError = validateImageUpload(file);
+    if (validationError) {
+      setUploadError(validationError);
+      if (fileRef.current) fileRef.current.value = "";
+      return;
+    }
     startUpload(async () => {
-      const result = await uploadImageAction(payload.id, fd);
-      if ("key" in result) {
+      try {
+        const result = await createImageUploadAction(payload.id, { size: file.size, type: file.type });
+        if ("error" in result) {
+          setUploadError(result.error);
+          return;
+        }
+        await uploadToSignedImageUrl(result.signedUrl, file);
         setImages((cur) => [...cur, { key: result.key, url: result.url }]);
-      } else {
-        setUploadError(result.error);
+      } catch (error) {
+        setUploadError(error instanceof Error ? error.message : "Error al subir la imagen. Intentá nuevamente.");
       }
     });
     if (fileRef.current) fileRef.current.value = "";
@@ -74,7 +84,7 @@ export function GalleryTab({
         <p className="text-sm text-ink-muted max-w-xl">
           La primera imagen se usa como banner detrás del modelo en la página
           pública. Las imágenes heredadas de <code>/public</code> se conservan
-          hasta que se borren.
+          hasta que se borren. PNG, JPEG, WebP o AVIF; máximo 20 MB.
         </p>
         <button type="button" onClick={onPickFile} className="btn-secondary" disabled={uploading}>
           {uploading ? "Subiendo…" : "+ Subir imagen"}
@@ -142,7 +152,7 @@ export function GalleryTab({
       <input type="hidden" name="removed" value={JSON.stringify(removed)} />
 
       <StatusMessage state={state} />
-      <FormActions pending={pending} saveLabel="Guardar galería" />
+      <FormActions pending={pending || uploading} saveLabel="Guardar galería" />
     </form>
   );
 }

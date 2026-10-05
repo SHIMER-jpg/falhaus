@@ -1,10 +1,11 @@
+import { getPublicSiteConfig } from "@/lib/fhs-config/site";
 import type { ReactNode } from "react";
 import { FAQItem } from "./FAQItem";
 
 type FAQEntry = { q: string; a: ReactNode };
 type FAQGroup = { title: string; items: FAQEntry[] };
 
-const GROUPS: FAQGroup[] = [
+const getGroups = (usdPerM2: number): FAQGroup[] => [
   {
     title: "Precios y financiación",
     items: [
@@ -13,7 +14,7 @@ const GROUPS: FAQGroup[] = [
         a: (
           <p>
             En Falhaus los valores parten desde{" "}
-            <strong className="text-ink">USD 600 por m²</strong>, dependiendo
+            <strong className="text-ink">USD {usdPerM2.toLocaleString("es-AR")} por m²</strong>, dependiendo
             del modelo y la configuración elegida. No hacemos obra en tu
             terreno: entregamos espacios ya fabricados, listos para habitar. El
             costo final se completa con el traslado y la instalación en
@@ -226,7 +227,9 @@ const GROUPS: FAQGroup[] = [
   },
 ];
 
-export function FAQ() {
+export async function FAQ() {
+  const { usdPerM2 } = await getPublicSiteConfig();
+  const groups = getGroups(usdPerM2);
   return (
     <section id="faq" className="border-t border-line bg-bone">
       <div className="container-page py-16 sm:py-24">
@@ -252,7 +255,7 @@ export function FAQ() {
 
         {/* Grouped items — category label on the left, questions on the right */}
         <div className="space-y-10 sm:space-y-12">
-          {GROUPS.map((group) => (
+          {groups.map((group) => (
             <div
               key={group.title}
               className="grid lg:grid-cols-[1fr_2.5fr] gap-4 lg:gap-16 border-t border-line pt-6"
