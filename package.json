@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sheets:sync": "node scripts/sync-contact-sheets.mjs",
+    "test:sheets": "node --test integrations/google-sheets/*.test.mjs"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.5.1",
