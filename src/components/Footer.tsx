@@ -85,8 +85,8 @@ export async function Footer() {
           <div>
             <p className="eyebrow mb-4">Horario</p>
             <p className="body-sm text-ink leading-relaxed">
-              Lun – Vie · 9 a 15 h<br />
-              Sábados · 9 a 13 h<br />
+              Lun – Vie · 9 a 18 h<br />
+              Sábados · 9 a 15 h<br />
               <span className="text-ink-subtle">Siempre con cita previa</span>
             </p>
           </div>

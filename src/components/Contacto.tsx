@@ -58,8 +58,8 @@ export async function Contacto() {
                 </p>
               </div>
               <div className="space-y-1 text-sm text-ink-muted">
-                <p>Lun – Vie · 9 a 15 h</p>
-                <p>Sábados · 9 a 13 h</p>
+                <p>Lun – Vie · 9 a 18 h</p>
+                <p>Sábados · 9 a 15 h</p>
                 <p className="text-ink-subtle">Siempre con cita previa</p>
               </div>
               <div className="space-y-1 text-sm text-ink pt-4 border-t border-line">
